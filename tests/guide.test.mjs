@@ -49,6 +49,11 @@ test('it gives up instead of pointing to the wrong thing', () => {
   assert.equal(H.find(doc('<button>Confirm appointment</button><button>Confirm appointment</button>'), want), null);
   assert.equal(H.find(doc('<a>Option 2</a>'), one('<a>Option 1</a>', 'a')), null);
 });
+test('repeated links are fine only when they open the same address', () => {
+  const want = one('<a href="/help">Help</a>', 'a');
+  assert.equal(H.find(doc('<a id="top" href="/help">Help</a><a href="/help">Help</a>'), want)?.id, 'top');
+  assert.equal(H.find(doc('<a href="https://one.example/help">Help</a><a href="https://two.example/help">Help</a>'), want), null);
+});
 test('a field is found by its label', () => {
   const want = one('<label for="x">Full name</label><input id="x">', 'input');
   assert.equal(H.find(doc('<label for="q">Full name</label><input id="q"><button>Full name</button>'), want)?.id, 'q');

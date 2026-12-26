@@ -56,12 +56,14 @@
     return signals[0] + signals.slice(1).filter(s => s >= .6).length * .1 + (want.tag === has.tag ? .05 : 0);
   }
 
-  // Finds the element of a step, or null when nothing fits or two things fit equally well.
+  // Finds the element of a step, or null when nothing fits or when it is in doubt.
+  // Menus and footers often repeat a link: when all the copies open the same address, any of them is right.
   function find(doc, want, visible = () => true) {
     const all = [...doc.querySelectorAll(CLICKABLE)].filter(el => !(el.matches('label') && el.control) && visible(el))
       .map(el => ({ el, score: score(want, el) })).filter(x => x.score >= .7).sort((a, b) => b.score - a.score);
-    if (!all.length || (all[1] && all[0].score - all[1].score < .03)) return null;
-    return all[0].el;
+    if (!all.length) return null;
+    const tied = all.filter(x => all[0].score - x.score < .03).map(x => x.el);
+    return tied.length === 1 || (tied[0].href && tied.every(el => el.href === tied[0].href)) ? tied[0] : null;
   }
 
   // Guides come from other people: keep only what we know, with limits.
