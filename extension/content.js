@@ -27,7 +27,7 @@
     removeEventListener('click', onClick, true); removeEventListener('input', onInput, true); removeEventListener('scroll', place, true);
   }
   const stop = keep => { close(); return send({ type: 'stop', keep }); };
-  const move = async at => { s.at = at; now = null; since = Date.now(); info = ''; draw(); await send({ type: 'update', at }); };
+  const move = async at => { s.at = at; now = null; since = Date.now(); info = ''; look(); await send({ type: 'update', at }); };
 
   const auto = d => (d.field ? t().write : t().click)(d.label || d.text || '');
   const note = i => s.tr?.[i] || s.guide.steps[i].note;
@@ -98,7 +98,7 @@
     }
     const inside = x => x && (x.contains(el) || el.closest('label')?.control === x);
     if (s.at >= s.guide.steps.length) return;
-    if (!s.guide.steps[s.at].d.field) { if (inside(now)) move(s.at + 1); }
+    if (!s.guide.steps[s.at].d.field) { if (inside(now) || inside(H.find(document, s.guide.steps[s.at].d, visible))) move(s.at + 1); }
     else { // filled in and went straight to the next step
       const n = s.guide.steps[s.at + 1];
       if (n && !n.d.field && inside(H.find(document, n.d, visible))) move(s.at + 2);

@@ -106,8 +106,7 @@ try {
 
   // 6. Portuguese, and going straight from a field to the next button
   await begin(other, 'follow', 'pt', guide);
-  await says(other, 'Passo 1 de 5');
-  for (const name of ['新規予約', '内科', '14日（木）']) await other.getByRole('link', { name }).click();
+  for (const [i, name] of ['新規予約', '内科', '14日（木）'].entries()) { await says(other, `Passo ${i + 1} de 5`); await other.getByRole('link', { name }).click(); }
   await says(other, 'Passo 4 de 5');
   await other.getByLabel('お名前').fill('Ana'); await other.getByRole('button', { name: '予約する' }).click();
   await says(other, 'Pronto!');
