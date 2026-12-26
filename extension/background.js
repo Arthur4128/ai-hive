@@ -25,7 +25,7 @@ const actions = {
   pending: m => queue(() => chrome.storage.session.set({ pending: m.p })),
   forget: () => queue(() => chrome.storage.session.remove('pending')),
   go,
-  get: async (m, tabId) => (await line.catch(() => {}), (await all())[tabId] || null),
+  get: (m, tabId) => queue(async () => (await all())[tabId] || null),
   step: (m, tabId) => queue(async () => {
     const tabs = await all(), s = tabs[tabId];
     if (s?.mode !== 'teach') return null;

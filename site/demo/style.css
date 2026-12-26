@@ -1,0 +1,4 @@
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#17212b;font:18px/1.5 "Noto Sans CJK JP","Hiragino Sans","Yu Gothic",sans-serif}
+header{background:#0b5f55;color:#fff;padding:18px 24px;font-size:24px;font-weight:700}main{max-width:720px;margin:auto;padding:24px}h1{font-size:26px;margin:0 0 20px}
+.item,input,button{display:block;width:100%;padding:14px 18px;margin:0 0 14px;border:2px solid #9bb5b1;border-radius:8px;background:#fff;color:inherit;font:inherit;text-align:left;text-decoration:none}
+button{background:#0b5f55;color:#fff;font-weight:700;cursor:pointer}footer{max-width:720px;margin:auto;padding:24px;font-size:14px;color:#51606b}

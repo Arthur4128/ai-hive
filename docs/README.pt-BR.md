@@ -1,0 +1,41 @@
+# AI Hive
+
+[English](../README.md) · **Português**
+
+**Ensine um site uma vez. Qualquer pessoa consegue seguir, no idioma dela.**
+
+Sua mãe liga de novo: *"E agora, onde eu clico?"* Ou um amigo se mudou de país e não consegue ler o site da clínica.
+
+Com a AI Hive, você faz a tarefa uma vez no navegador. Os seus cliques viram um guia, o guia vira um **link**, e o link mostra à outra pessoa **onde clicar, no site de verdade**.
+
+![Um guia em inglês por cima de um site japonês](media/demo.gif)
+
+## Teste em dois minutos
+
+1. Baixe **ai-hive-extension.zip** na [versão mais recente](https://github.com/Arthur4128/ai-hive/releases/latest) e extraia.
+2. Abra `chrome://extensions`, ligue o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e escolha a pasta `ai-hive`.
+3. Abra o [site de treino](https://arthur4128.github.io/ai-hive/demo/), uma clínica japonesa fictícia.
+4. Clique no ícone da AI Hive, escolha **Ensinar neste site** e marque uma consulta.
+5. Clique em **Terminar**, escreva as explicações e copie o link.
+
+Precisa do Chrome 120 ou mais novo, no computador. Ainda não está na Chrome Web Store.
+
+## Privacidade
+
+- **O que a pessoa digita nunca é gravado.**
+- **Não existe servidor:** o guia inteiro viaja dentro do link.
+- **A extensão pede permissão para cada site** em que você ensina ou segue um guia.
+- Os nomes de botões e campos entram no guia. Você revisa cada passo antes de enviar.
+- Quem tiver o link consegue ler o guia. Não escreva nada particular nele.
+
+Um guia pode abrir qualquer site, por isso o endereço aparece antes. **Siga só guias de pessoas em quem você confia.**
+
+## O que ainda não faz
+
+Não funciona no celular, em guias que passam por mais de um site, nem dentro de `iframe`. Foi testado automaticamente só no site de treino, e a tradução ainda não foi testada com modelos reais. [Conte o que deu errado](https://github.com/Arthur4128/ai-hive/issues).
+
+## Ajudar
+
+Não precisa programar. Teste num site que você usa, veja alguém seguindo um guia e conte onde a pessoa travou. Se conhece quem usaria, envie para ela. Uma estrela também ajuda outras pessoas a encontrar o projeto.
+
+[Licença MIT](../LICENSE). Feito por [Arthur4128](https://github.com/Arthur4128).

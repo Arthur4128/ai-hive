@@ -1,0 +1,28 @@
+name: demo images
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y ffmpeg fonts-noto-cjk
+      - run: npm run test:browser
+      - name: Make the GIF
+        run: |
+          mkdir -p docs/media
+          ffmpeg -y -framerate 0.6 -i shots/%02d.png -vf "fps=5,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=none" docs/media/demo.gif
+          cp shots/06.png docs/media/follow.png
+          cp shots/03.png docs/media/review.png
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/media
+          git diff --cached --quiet || git commit -m "Update demo images"
+          git push

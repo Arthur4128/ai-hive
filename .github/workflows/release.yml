@@ -1,0 +1,14 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mv extension ai-hive && zip -r ai-hive-extension.zip ai-hive
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "$GITHUB_REF_NAME" ai-hive-extension.zip --title "AI Hive $GITHUB_REF_NAME" --notes-file docs/RELEASE.md
