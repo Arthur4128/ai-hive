@@ -33,7 +33,7 @@ It needs Chrome 120 or newer on a computer. It is not in the Chrome Web Store ye
 | **Follow** | A frame shows the next button, with text and voice. **The person always does the clicking.** |
 | **Understand** | Basic instructions appear in English, Portuguese or Spanish. Your explanations can be translated by the [translator built into Chrome](https://developer.chrome.com/docs/ai/translator-api) (version 138 or newer). |
 
-**When a website changes,** AI Hive looks for the step again by its name, label and position in the code. If it is not sure, it says so instead of pointing to the wrong button.
+**When a website changes,** AI Hive looks for the step again by its text, label, name and link. If it is not sure, it says so instead of pointing to the wrong button.
 
 ## Privacy
 
