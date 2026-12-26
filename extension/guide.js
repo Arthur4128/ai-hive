@@ -104,7 +104,7 @@
     return check(JSON.parse(new TextDecoder().decode(b)));
   }
   const toLink = async g => SITE + 'g/#' + await encode(g);
-  const fromLink = link => { const i = String(link).indexOf('/g/#'); if (i < 0) throw new Error('not a guide'); return decode(String(link).slice(i + 4)); };
+  const fromLink = async link => { const i = String(link).indexOf('/g/#'); if (i < 0) throw new Error('not a guide'); return decode(String(link).slice(i + 4)); };
 
   const api = { SITE, CLICKABLE, clean, isField, describe, similar, find, check, encode, decode, toLink, fromLink };
   root.AIHive = api;

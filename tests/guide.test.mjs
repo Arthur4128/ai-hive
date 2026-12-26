@@ -19,6 +19,7 @@ test('dangerous or broken guides are refused', async () => {
   assert.throws(() => H.check(guide({ steps: [] })));
   assert.throws(() => H.check(guide({ steps: Array(61).fill(guide().steps[0]) })));
   await assert.rejects(H.decode('not a guide'));
+  await assert.rejects(H.fromLink('nonsense'));
 });
 test('a link that unpacks into something huge is refused', async () => {
   const s = new Blob([JSON.stringify({ x: 'a'.repeat(5e6) })]).stream().pipeThrough(new CompressionStream('deflate-raw'));

@@ -21,6 +21,7 @@ const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json')));
 writeFileSync(join(dir, 'manifest.json'), JSON.stringify({ ...manifest, host_permissions: ['http://localhost/*'] }));
 
 const ctx = await chromium.launchPersistentContext('', { channel: 'chromium', viewport: { width: 1000, height: 640 }, args: [`--disable-extensions-except=${dir}`, `--load-extension=${dir}`] });
+ctx.setDefaultTimeout(8000);
 const worker = async () => ctx.serviceWorkers()[0] || ctx.waitForEvent('serviceworker');
 const begin = async (page, mode, lang, guide) => {
   await page.bringToFront();
