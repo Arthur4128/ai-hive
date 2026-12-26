@@ -4,6 +4,9 @@ const queue = job => (line = line.then(job, job)); // one change at a time
 const all = async () => (await chrome.storage.session.get('tabs')).tabs || {};
 const save = tabs => chrome.storage.session.set({ tabs });
 
+// Chrome may change the order of stored keys, so compare them sorted.
+const same = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
+
 const inject = tabId => chrome.scripting.executeScript({ target: { tabId }, files: ['guide.js', 'i18n.js', 'content.js'] })
   .catch(e => console.warn('AI Hive cannot run on this page:', e.message));
 
@@ -30,7 +33,7 @@ const actions = {
     const tabs = await all(), s = tabs[tabId];
     if (s?.mode !== 'teach') return null;
     const last = s.guide.steps.at(-1);
-    if (s.guide.steps.length < 60 && JSON.stringify(last?.d) !== JSON.stringify(m.d)) s.guide.steps.push({ note: '', d: m.d });
+    if (s.guide.steps.length < 60 && !same(last?.d, m.d)) s.guide.steps.push({ note: '', d: m.d });
     await save(tabs);
     return s;
   }),
