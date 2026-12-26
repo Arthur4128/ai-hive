@@ -24,7 +24,7 @@
 
   function close() {
     clearInterval(timer); speechSynthesis?.cancel(); host.remove(); delete window.__aiHive;
-    removeEventListener('click', onClick, true); removeEventListener('input', onInput, true); removeEventListener('scroll', place, true);
+    removeEventListener('click', onClick, true); removeEventListener('input', onInput, true); removeEventListener('scroll', onScroll, true);
   }
   const stop = keep => { close(); return send({ type: 'stop', keep }); };
   const move = async at => { s.at = at; now = null; since = Date.now(); info = ''; look(); await send({ type: 'update', at }); };
@@ -57,17 +57,27 @@
     place();
   }
 
-  function place() {
+  // Chooses the spot that covers the fewest things the person may need to click.
+  let spot = 0;
+  function place(choose = true) {
     if (!s) return;
     const r = s.mode === 'follow' && now?.isConnected && now.getBoundingClientRect(), pad = 12;
     ring.style.display = r ? 'block' : 'none';
-    const w = card.offsetWidth, h = card.offsetHeight;
-    if (!r) { card.style.left = innerWidth - w - pad + 'px'; card.style.top = innerHeight - h - pad + 'px'; return; }
-    Object.assign(ring.style, { left: r.left - 7 + 'px', top: r.top - 7 + 'px', width: r.width + 14 + 'px', height: r.height + 14 + 'px' });
-    const below = r.bottom + 16, above = r.top - h - 16;
-    card.style.left = Math.max(pad, Math.min(r.left, innerWidth - w - pad)) + 'px';
-    card.style.top = Math.max(pad, below + h < innerHeight ? below : above > 0 ? above : innerHeight - h - pad) + 'px';
+    if (r) Object.assign(ring.style, { left: r.left - 7 + 'px', top: r.top - 7 + 'px', width: r.width + 14 + 'px', height: r.height + 14 + 'px' });
+    const w = card.offsetWidth, h = card.offsetHeight, right = innerWidth - w - pad, low = innerHeight - h - pad;
+    const x = r ? Math.max(pad, Math.min(r.left, right)) : right, y = r ? Math.max(pad, Math.min(r.top, low)) : low;
+    const spots = [...(r ? [[x, r.bottom + 16], [x, r.top - h - 16], [r.right + 16, y], [r.left - w - 16, y]] : []), [right, low], [pad, low], [right, pad], [pad, pad]];
+    if (choose) {
+      const things = [...document.querySelectorAll(H.CLICKABLE)].map(el => el.getBoundingClientRect()).filter(b => b.width && b.height && b.bottom > 0 && b.top < innerHeight);
+      const cost = spots.map(([a, b]) => (a < pad - 1 || b < pad - 1 || a > right + 1 || b > low + 1 ? 1e6 : 0) +
+        things.filter(o => o.left < a + w && o.right > a && o.top < b + h && o.bottom > b).length);
+      spot = cost.indexOf(Math.min(...cost));
+    }
+    const [a, b] = spots[Math.min(spot, spots.length - 1)];
+    card.style.left = Math.max(pad, Math.min(a, right)) + 'px';
+    card.style.top = Math.max(pad, Math.min(b, low)) + 'px';
   }
+  const onScroll = () => place(false);
 
   function listen() {
     const i = s.at, text = note(i) || auto(s.guide.steps[i].d), u = new SpeechSynthesisUtterance(text);
@@ -125,7 +135,7 @@
   s = await send({ type: 'get' });
   if (!s) return close();
   document.documentElement.append(host);
-  addEventListener('click', onClick, true); addEventListener('input', onInput, true); addEventListener('scroll', place, true);
+  addEventListener('click', onClick, true); addEventListener('input', onInput, true); addEventListener('scroll', onScroll, true);
   look();
   timer = setInterval(look, 300);
 })();
