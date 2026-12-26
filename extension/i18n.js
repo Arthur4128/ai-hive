@@ -1,0 +1,44 @@
+// Interface texts. To add a language, copy one block and translate the values.
+globalThis.AIHiveText = (() => {
+  const T = {
+    en: {
+      teach: 'Teach this site', teachHelp: 'Do the task as usual. Each click becomes a step.', follow: 'Follow this guide', stop: 'Stop', cancel: 'Cancel',
+      recording: 'Recording', steps: n => n === 1 ? '1 step' : n + ' steps', finish: 'Finish', step: (i, n) => `Step ${i} of ${n}`,
+      click: x => x ? `Click “${x}”` : 'Click the highlighted item', write: x => x ? `Fill in “${x}”` : 'Fill in the highlighted field',
+      done: 'I did it', back: 'Back', skip: 'Skip', listen: 'Listen', translate: 'Translate', translating: 'Translating…', noTranslate: 'Translation is not available in this browser or for this language.',
+      missing: 'I can’t find this step on the page. The site may have changed.', finished: 'Done! You reached the end of the guide.', close: 'Close',
+      paste: 'Paste a guide link', open: 'Open', bad: 'This is not a valid guide link.', site: x => `This guide opens ${x}. Follow only guides from people you trust.`,
+      blocked: 'AI Hive cannot work on this page. Open a normal website first.', denied: 'Without permission for this site, the guide cannot appear.',
+      mine: 'My guides', edit: 'Edit', del: 'Delete', language: 'My language', running: 'A guide is active in this tab.',
+      review: 'Review your guide', title: 'Title', written: 'Language of your explanations', note: 'Explanation (optional)', copy: 'Save and copy link', copied: 'Link copied. Send it to anyone.', copyHand: 'Saved. Copy the link below.',
+      privacy: 'What people type is never recorded. The names of buttons and fields are, so remove any step that shows personal information.', empty: 'Keep at least one step.', none: 'No guide to review.'
+    },
+    pt: {
+      teach: 'Ensinar neste site', teachHelp: 'Faça a tarefa normalmente. Cada clique vira um passo.', follow: 'Seguir este guia', stop: 'Parar', cancel: 'Cancelar',
+      recording: 'Gravando', steps: n => n === 1 ? '1 passo' : n + ' passos', finish: 'Terminar', step: (i, n) => `Passo ${i} de ${n}`,
+      click: x => x ? `Clique em “${x}”` : 'Clique no item destacado', write: x => x ? `Preencha “${x}”` : 'Preencha o campo destacado',
+      done: 'Já fiz', back: 'Voltar', skip: 'Pular', listen: 'Ouvir', translate: 'Traduzir', translating: 'Traduzindo…', noTranslate: 'A tradução não está disponível neste navegador ou para este idioma.',
+      missing: 'Não encontrei este passo na página. O site pode ter mudado.', finished: 'Pronto! Você chegou ao fim do guia.', close: 'Fechar',
+      paste: 'Cole o link de um guia', open: 'Abrir', bad: 'Este link de guia não é válido.', site: x => `Este guia abre ${x}. Siga só guias de pessoas em quem você confia.`,
+      blocked: 'A AI Hive não funciona nesta página. Abra um site comum primeiro.', denied: 'Sem permissão para este site, o guia não pode aparecer.',
+      mine: 'Meus guias', edit: 'Editar', del: 'Apagar', language: 'Meu idioma', running: 'Há um guia ativo nesta aba.',
+      review: 'Revise o seu guia', title: 'Título', written: 'Idioma das suas explicações', note: 'Explicação (opcional)', copy: 'Salvar e copiar link', copied: 'Link copiado. Envie para quem quiser.', copyHand: 'Salvo. Copie o link abaixo.',
+      privacy: 'O que a pessoa digita nunca é gravado. Os nomes de botões e campos são, então apague qualquer passo que mostre informação pessoal.', empty: 'Deixe pelo menos um passo.', none: 'Nenhum guia para revisar.'
+    },
+    es: {
+      teach: 'Enseñar en este sitio', teachHelp: 'Haga la tarea normalmente. Cada clic se convierte en un paso.', follow: 'Seguir esta guía', stop: 'Parar', cancel: 'Cancelar',
+      recording: 'Grabando', steps: n => n === 1 ? '1 paso' : n + ' pasos', finish: 'Terminar', step: (i, n) => `Paso ${i} de ${n}`,
+      click: x => x ? `Haga clic en “${x}”` : 'Haga clic en el elemento resaltado', write: x => x ? `Complete “${x}”` : 'Complete el campo resaltado',
+      done: 'Ya lo hice', back: 'Volver', skip: 'Saltar', listen: 'Escuchar', translate: 'Traducir', translating: 'Traduciendo…', noTranslate: 'La traducción no está disponible en este navegador o para este idioma.',
+      missing: 'No encuentro este paso en la página. El sitio puede haber cambiado.', finished: '¡Listo! Llegó al final de la guía.', close: 'Cerrar',
+      paste: 'Pegue el enlace de una guía', open: 'Abrir', bad: 'Este enlace de guía no es válido.', site: x => `Esta guía abre ${x}. Siga solo guías de personas de confianza.`,
+      blocked: 'AI Hive no funciona en esta página. Abra primero un sitio normal.', denied: 'Sin permiso para este sitio, la guía no puede aparecer.',
+      mine: 'Mis guías', edit: 'Editar', del: 'Borrar', language: 'Mi idioma', running: 'Hay una guía activa en esta pestaña.',
+      review: 'Revise su guía', title: 'Título', written: 'Idioma de sus explicaciones', note: 'Explicación (opcional)', copy: 'Guardar y copiar enlace', copied: 'Enlace copiado. Envíelo a quien quiera.', copyHand: 'Guardado. Copie el enlace de abajo.',
+      privacy: 'Lo que la persona escribe nunca se graba. Los nombres de botones y campos sí, así que borre cualquier paso que muestre información personal.', empty: 'Deje al menos un paso.', none: 'No hay guía para revisar.'
+    }
+  };
+  const LANGS = { en: 'English', pt: 'Português', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano', ja: '日本語', ko: '한국어', zh: '中文', vi: 'Tiếng Việt', hi: 'हिन्दी', ar: 'العربية', ru: 'Русский', uk: 'Українська', tr: 'Türkçe' };
+  const own = () => { const l = (navigator.language || 'en').slice(0, 2); return LANGS[l] ? l : 'en'; };
+  return { LANGS, own, t: l => T[l] || T.en };
+})();

@@ -1,0 +1,131 @@
+// Runs only in a tab where the person started a guide.
+(async () => {
+  if (window.__aiHive) return window.__aiHive();
+  const H = AIHive, send = m => chrome.runtime.sendMessage(m).catch(() => null);
+  const host = document.createElement('div');
+  host.id = 'ai-hive-host';
+  host.style.cssText = 'all:initial;position:fixed;inset:0;z-index:2147483647;pointer-events:none';
+  const root = host.attachShadow({ mode: 'open' });
+  root.innerHTML = `<style>
+    *{box-sizing:border-box;font-family:system-ui,sans-serif}
+    #ring{position:fixed;border:4px solid #ffc526;outline:2px solid #211703;border-radius:10px;display:none}
+    #card{position:fixed;width:min(350px,calc(100vw - 24px));background:#ffc526;color:#211703;border:2px solid #211703;border-radius:12px;padding:14px;pointer-events:auto;font-size:16px;line-height:1.4;box-shadow:0 6px 24px #0005}
+    small{display:block;font-size:14px}p{margin:4px 0 10px;font-size:18px;font-weight:600;overflow-wrap:anywhere}p.note{font-size:16px;font-weight:400}
+    button{font-size:15px;font-weight:600;min-height:40px;padding:6px 12px;margin:0 6px 6px 0;border:2px solid #211703;border-radius:8px;background:none;color:inherit;cursor:pointer}
+    button.main{background:#211703;color:#fff}button:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+  </style><div id="ring"></div><div id="card" role="status"></div>`;
+  const ring = root.getElementById('ring'), card = root.getElementById('card');
+  let s = null, now = null, since = 0, info = '', shown = '', timer = 0;
+  const t = () => AIHiveText.t(s.lang);
+
+  const visible = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' && !host.contains(el); };
+  const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; e.dir = 'auto'; card.append(e); return e; };
+  const button = (text, fn, main) => { const b = add('button', text, main && 'main'); b.type = 'button'; b.onclick = fn; };
+
+  function close() {
+    clearInterval(timer); speechSynthesis?.cancel(); host.remove(); delete window.__aiHive;
+    removeEventListener('click', onClick, true); removeEventListener('input', onInput, true); removeEventListener('scroll', place, true);
+  }
+  const stop = keep => { close(); return send({ type: 'stop', keep }); };
+  const move = async at => { s.at = at; now = null; since = Date.now(); info = ''; draw(); await send({ type: 'update', at }); };
+
+  const auto = d => (d.field ? t().write : t().click)(d.label || d.text || '');
+  const note = i => s.tr?.[i] || s.guide.steps[i].note;
+
+  function draw() {
+    const steps = s.guide.steps, key = JSON.stringify([s.mode, s.at, steps.length, info, !!s.tr, !!now, !now && Date.now() - since > 2500]);
+    if (key === shown) return;
+    shown = key; card.replaceChildren();
+    if (s.mode === 'teach') {
+      add('small', t().recording); add('p', t().steps(steps.length));
+      button(t().finish, () => stop(true), true); button(t().cancel, () => stop(false));
+      return place();
+    }
+    if (s.at >= steps.length) { add('p', t().finished); button(t().close, () => stop(false), true); return place(); }
+    const d = steps[s.at].d;
+    add('small', t().step(s.at + 1, steps.length));
+    add('p', auto(d));
+    if (note(s.at)) add('p', note(s.at), 'note');
+    if (!now && Date.now() - since > 2500) add('small', t().missing);
+    if (info) add('small', info);
+    if (d.field) button(t().done, () => move(s.at + 1), true);
+    else if (!now) button(t().skip, () => move(s.at + 1));
+    if (s.at) button(t().back, () => move(s.at - 1));
+    button(t().listen, listen);
+    if (!s.tr && s.guide.lang !== s.lang && steps.some(x => x.note) && 'Translator' in self) button(t().translate, translate);
+    button(t().stop, () => stop(false));
+    place();
+  }
+
+  function place() {
+    if (!s) return;
+    const r = s.mode === 'follow' && now?.isConnected && now.getBoundingClientRect(), pad = 12;
+    ring.style.display = r ? 'block' : 'none';
+    const w = card.offsetWidth, h = card.offsetHeight;
+    if (!r) { card.style.left = innerWidth - w - pad + 'px'; card.style.top = innerHeight - h - pad + 'px'; return; }
+    Object.assign(ring.style, { left: r.left - 7 + 'px', top: r.top - 7 + 'px', width: r.width + 14 + 'px', height: r.height + 14 + 'px' });
+    const below = r.bottom + 16, above = r.top - h - 16;
+    card.style.left = Math.max(pad, Math.min(r.left, innerWidth - w - pad)) + 'px';
+    card.style.top = Math.max(pad, below + h < innerHeight ? below : above > 0 ? above : innerHeight - h - pad) + 'px';
+  }
+
+  function listen() {
+    const i = s.at, text = note(i) || auto(s.guide.steps[i].d), u = new SpeechSynthesisUtterance(text);
+    u.lang = s.guide.steps[i].note && !s.tr ? s.guide.lang : s.lang;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  // Uses the translator built into the browser. There is no AI Hive server.
+  async function translate() {
+    info = t().translating; draw();
+    try {
+      const tool = await Translator.create({ sourceLanguage: s.guide.lang, targetLanguage: s.lang });
+      const tr = [];
+      for (const x of s.guide.steps) tr.push(x.note ? await tool.translate(x.note) : '');
+      s.tr = tr; info = ''; await send({ type: 'update', tr });
+    } catch { info = t().noTranslate; }
+    draw();
+  }
+
+  const target = e => { const el = e.composedPath()[0]; return el instanceof Element && !e.composedPath().includes(host) ? el : null; };
+  const record = async el => { const r = await send({ type: 'step', d: H.describe(el) }); if (r && window.__aiHive) { s = r; draw(); } };
+  function onClick(e) {
+    const el = target(e);
+    if (!el || !e.isTrusted) return;
+    if (s.mode === 'teach') {
+      const hit = el.closest(H.CLICKABLE);
+      if (hit && !(hit.matches('label') && hit.control)) record(hit); // a label also clicks its field
+      return;
+    }
+    const inside = x => x && (x.contains(el) || el.closest('label')?.control === x);
+    if (s.at >= s.guide.steps.length) return;
+    if (!s.guide.steps[s.at].d.field) { if (inside(now)) move(s.at + 1); }
+    else { // filled in and went straight to the next step
+      const n = s.guide.steps[s.at + 1];
+      if (n && !n.d.field && inside(H.find(document, n.d, visible))) move(s.at + 2);
+    }
+  }
+  function onInput(e) { const el = target(e); if (el && e.isTrusted && s.mode === 'teach' && H.isField(el)) record(el); }
+
+  function look() {
+    if (s.mode === 'follow' && s.at < s.guide.steps.length) {
+      const before = now;
+      if (!now?.isConnected || !visible(now)) now = H.find(document, s.guide.steps[s.at].d, visible);
+      if (now && now !== before) { const r = now.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) now.scrollIntoView({ block: 'center' }); }
+    }
+    draw(); place();
+  }
+
+  async function load() {
+    const next = await send({ type: 'get' });
+    if (!next) return close();
+    s = next; since ||= Date.now(); shown = ''; look();
+  }
+  window.__aiHive = load;
+  since = Date.now();
+  s = await send({ type: 'get' });
+  if (!s) return close();
+  document.documentElement.append(host);
+  addEventListener('click', onClick, true); addEventListener('input', onInput, true); addEventListener('scroll', place, true);
+  look();
+  timer = setInterval(look, 300);
+})();
