@@ -33,7 +33,7 @@
   const note = i => s.tr?.[i] || s.guide.steps[i].note;
 
   function draw() {
-    const steps = s.guide.steps, key = JSON.stringify([s.mode, s.at, steps.length, info, !!s.tr, !!now, !now && Date.now() - since > 2500]);
+    const steps = s.guide.steps, key = JSON.stringify([s.mode, s.at, steps.length, info, !!s.tr, !!now, !now && Date.now() - since > 8000]);
     if (key === shown) return;
     shown = key; card.replaceChildren();
     if (s.mode === 'teach') {
@@ -46,7 +46,7 @@
     add('small', t().step(s.at + 1, steps.length));
     add('p', auto(d));
     if (note(s.at)) add('p', note(s.at), 'note');
-    if (!now && Date.now() - since > 2500) add('small', t().missing);
+    if (!now && Date.now() - since > 8000) add('small', t().missing);
     if (info) add('small', info);
     if (d.field) button(t().done, () => move(s.at + 1), true);
     else if (!now) button(t().skip, () => move(s.at + 1));

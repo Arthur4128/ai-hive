@@ -51,7 +51,8 @@ It needs Chrome 120 or newer on a computer. It is not in the Chrome Web Store ye
 - Guides that pass through more than one website.
 - Content inside frames (`iframe`) and some components that hide their insides.
 - Two identical buttons on the same page: it will say it cannot find the step.
-- Tested automatically on the practice site only. Real websites will show new problems, and translation has not been tested with real models. [Tell us what broke](https://github.com/Arthur4128/ai-hive/issues).
+- Notices that cover the page, such as cookie banners: the person has to close them first.
+- Everything on the web. In December 2026 we taught and followed short guides on GOV.UK, NHS, USA.gov, gov.br and Wikipedia in Chrome 159, and one English to Portuguese translation worked. Other websites and languages will show new problems. [Tell us what broke](https://github.com/Arthur4128/ai-hive/issues).
 
 ## Where this is going
 

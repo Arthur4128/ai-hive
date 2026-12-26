@@ -1,5 +1,8 @@
-First public version. Teach a website once, share a link, and the guide appears on the other person's screen.
+Improvements after trying AI Hive on real websites.
+
+- Finds links that a page repeats in its menu and footer.
+- Waits longer for slow pages before saying it cannot find a step.
 
 **Install:** download `ai-hive-extension.zip` below, extract it, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `ai-hive` folder.
 
-**Tested:** teaching, sharing and following a five-step task, automatically, in Chromium. **Not yet tested:** translation with real language models, and a wide range of real websites. Reports are welcome.
+**Tested:** short guides on GOV.UK, NHS, USA.gov, gov.br and Wikipedia, and one English to Portuguese translation, in Chrome 159. Reports about other websites are welcome.

@@ -34,7 +34,7 @@ mkdirSync('shots', { recursive: true });
 let n = 0;
 const shot = async page => { await page.waitForTimeout(400); await page.screenshot({ path: `shots/${String(++n).padStart(2, '0')}.png` }); };
 const card = page => page.locator('#ai-hive-host #card');
-const says = async (page, text) => { await card(page).getByText(text).first().waitFor({ timeout: 8000 }); };
+const says = async (page, text) => { await card(page).getByText(text).first().waitFor({ timeout: 12000 }); };
 
 let failed = false;
 try {
