@@ -36,6 +36,18 @@ globalThis.AIHiveText = (() => {
       mine: 'Mis guías', edit: 'Editar', del: 'Borrar', language: 'Mi idioma', running: 'Hay una guía activa en esta pestaña.',
       review: 'Revise su guía', title: 'Título', written: 'Idioma de sus explicaciones', note: 'Explicación (opcional)', copy: 'Guardar y copiar enlace', copied: 'Enlace copiado. Envíelo a quien quiera.', copyHand: 'Guardado. Copie el enlace de abajo.',
       privacy: 'Lo que la persona escribe nunca se graba. Los nombres de botones y campos sí, así que borre cualquier paso que muestre información personal.', empty: 'Deje al menos un paso.', none: 'No hay guía para revisar.'
+    },
+    tr: {
+      teach: 'Bu sitede öğret', teachHelp: 'İşi her zamanki gibi yapın. Her tıklama bir adım olur.', follow: 'Bu kılavuzu izle', stop: 'Durdur', cancel: 'Vazgeç',
+      recording: 'Kaydediliyor', steps: n => n + ' adım', finish: 'Bitir', step: (i, n) => `Adım ${i} / ${n}`,
+      click: x => x ? `“${x}” öğesine tıklayın` : 'Vurgulanan öğeye tıklayın', write: x => x ? `“${x}” alanını doldurun` : 'Vurgulanan alanı doldurun',
+      done: 'Yaptım', back: 'Geri', skip: 'Atla', listen: 'Dinle', translate: 'Çevir', translating: 'Çevriliyor…', noTranslate: 'Çeviri bu tarayıcıda veya bu dil için kullanılamıyor.',
+      missing: 'Bu adımı sayfada bulamıyorum. Site değişmiş olabilir.', finished: 'Bitti! Kılavuzun sonuna geldiniz.', close: 'Kapat',
+      paste: 'Kılavuz bağlantısını yapıştırın', open: 'Aç', bad: 'Bu geçerli bir kılavuz bağlantısı değil.', site: x => `Bu kılavuz ${x} adresini açar. Yalnızca güvendiğiniz kişilerin kılavuzlarını izleyin.`,
+      blocked: 'AI Hive bu sayfada çalışamaz. Önce normal bir web sitesi açın.', denied: 'Bu site için izin verilmezse kılavuz görünemez.',
+      mine: 'Kılavuzlarım', edit: 'Düzenle', del: 'Sil', language: 'Dilim', running: 'Bu sekmede etkin bir kılavuz var.',
+      review: 'Kılavuzunuzu gözden geçirin', title: 'Başlık', written: 'Açıklamalarınızın dili', note: 'Açıklama (isteğe bağlı)', copy: 'Kaydet ve bağlantıyı kopyala', copied: 'Bağlantı kopyalandı. İstediğiniz kişiye gönderin.', copyHand: 'Kaydedildi. Aşağıdaki bağlantıyı kopyalayın.',
+      privacy: 'İnsanların yazdıkları asla kaydedilmez. Düğmelerin ve alanların adları ise kaydedilir; bu yüzden kişisel bilgi gösteren adımları silin.', empty: 'En az bir adım bırakın.', none: 'Gözden geçirilecek kılavuz yok.'
     }
   };
   const LANGS = { en: 'English', pt: 'Português', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano', ja: '日本語', ko: '한국어', zh: '中文', vi: 'Tiếng Việt', hi: 'हिन्दी', ar: 'العربية', ru: 'Русский', uk: 'Українська', tr: 'Türkçe' };
