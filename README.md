@@ -48,7 +48,7 @@ It needs Chrome 120 or newer on a computer. It is not in the Chrome Web Store ye
 ## What it cannot do yet
 
 - Phones. It works only on computers.
-- Guides that pass through more than one website.
+- Guides that pass through more than one website, including those that sign in at a different address.
 - Content inside frames (`iframe`) and some components that hide their insides.
 - Two identical buttons on the same page: it will say it cannot find the step.
 - Notices that cover the page, such as cookie banners: the person has to close them first.

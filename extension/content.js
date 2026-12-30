@@ -116,10 +116,22 @@
   }
   function onInput(e) { const el = target(e); if (el && e.isTrusted && s.mode === 'teach' && H.isField(el)) record(el); }
 
+  // A form can be finished without its button: with Enter, or because the person is already signed in.
+  // If the form is gone and the step after it is here, the guide goes on. It never skips anything else.
+  function afterForm() {
+    const steps = s.guide.steps; let i = s.at;
+    if (now || Date.now() - since < 1000) return 0;
+    while (steps[i]?.d.field) i++;
+    const next = i > 0 && steps[i - 1].d.field && steps[i + 1];
+    if (!next || next.d.field || steps.slice(s.at, i + 1).some(x => H.find(document, x.d, visible))) return 0;
+    return H.find(document, next.d, visible) ? i + 1 : 0;
+  }
   function look() {
     if (s.mode === 'follow' && s.at < s.guide.steps.length) {
       const before = now;
       if (!now?.isConnected || !visible(now)) now = H.find(document, s.guide.steps[s.at].d, visible);
+      const skip = afterForm();
+      if (skip) return void move(skip);
       if (now && now !== before) { const r = now.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) now.scrollIntoView({ block: 'center' }); }
     }
     draw(); place();

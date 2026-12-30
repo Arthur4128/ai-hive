@@ -1,8 +1,7 @@
-Improvements after trying AI Hive on real websites.
+Better guides for websites with a login.
 
-- Finds links that a page repeats in its menu and footer.
-- Waits longer for slow pages before saying it cannot find a step.
+- The guide no longer gets stuck when the person signs in with Enter or is already signed in.
 
 **Install:** download `ai-hive-extension.zip` below, extract it, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `ai-hive` folder.
 
-**Tested:** short guides on GOV.UK, NHS, USA.gov, gov.br and Wikipedia, and one English to Portuguese translation, in Chrome 159. Reports about other websites are welcome.
+**Known limit:** a guide works on one website, so it stops when the login is at a different address.
