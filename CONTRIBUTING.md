@@ -13,6 +13,7 @@
 | `extension/background.js` | Keeps the guide going when the page changes |
 | `extension/popup.*`, `extension/editor.*` | The menu and the review page |
 | `extension/i18n.js` | All interface texts |
+| `library/guides.json` | The ready-made guides |
 | `site/` | The website, the link page and the practice site |
 
 ```

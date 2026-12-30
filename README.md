@@ -22,6 +22,8 @@ With AI Hive you do the task once in your browser. Your clicks become a guide, t
 4. Click the AI Hive icon, choose **Teach this site**, and book an appointment.
 5. Press **Finish**, add your explanations, and copy the link.
 
+Or try a [ready-made guide](https://arthur4128.github.io/ai-hive/guides/) for GOV.UK, NHS, USA.gov, gov.br or service-public.fr.
+
 It needs Chrome 120 or newer on a computer. It is not in the Chrome Web Store yet.
 
 ## How it works
@@ -51,7 +53,7 @@ It needs Chrome 120 or newer on a computer. It is not in the Chrome Web Store ye
 - Continue by itself on a second website while you teach. When the task moves to another address, such as a separate sign-in page, click the AI Hive icon there and choose **Continue here**. People who follow the guide allow all its websites at the start.
 - Content inside frames (`iframe`) and components that are closed to extensions.
 - Two identical buttons on the same page: it will say it cannot find the step.
-- Notices that cover the page, such as cookie banners: the person has to close them first.
+- Close notices that cover the page, such as cookie banners. It tells the person to close them first.
 - Everything on the web. In December 2026 we taught and followed short guides on GOV.UK, NHS, USA.gov, gov.br and Wikipedia in Chrome 159, and one English to Portuguese translation worked. Other websites and languages will show new problems. [Tell us what broke](https://github.com/Arthur4128/ai-hive/issues).
 
 ## Where this is going
@@ -60,13 +62,14 @@ The name comes from the goal: **one person's help should reach everyone who gets
 
 1. **Now:** you help someone you know, with a link.
 2. **Next:** Chrome Web Store, more languages, and testing with immigrant families and older people.
-3. **Later:** a public library of reviewed guides, and phones.
+3. **Later:** a bigger [library of guides](https://arthur4128.github.io/ai-hive/guides/), and phones.
 
 ## Help
 
 You do not need to code. The most useful things are:
 
 - **Try it on a website you use** and tell us what happened.
+- **[Send a guide](https://github.com/Arthur4128/ai-hive/issues/new?template=guide.yml)** for a public service in your country.
 - **Translate the interface:** copy one block in [`extension/i18n.js`](extension/i18n.js).
 - **Watch someone follow a guide** and tell us where they got stuck.
 

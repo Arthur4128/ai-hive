@@ -2,7 +2,7 @@
 globalThis.AIHiveText = (() => {
   const T = {
     en: {
-      teach: 'Teach this site', teachHelp: 'Do the task as usual. Each click becomes a step. If it moves to another website, click the AI Hive icon there to continue.', moved: x => `The task moved to ${x}. Continue only if you trust this website.`, resume: 'Continue here', follow: 'Follow this guide', stop: 'Stop', cancel: 'Cancel',
+      teach: 'Teach this site', teachHelp: 'Do the task as usual. Each click becomes a step. If it moves to another website, click the AI Hive icon there to continue.', moved: x => `The task moved to ${x}. Continue only if you trust this website.`, resume: 'Continue here', ready: 'See ready-made guides', covered: 'A notice is in front of this. Close it first.', follow: 'Follow this guide', stop: 'Stop', cancel: 'Cancel',
       recording: 'Recording', steps: n => n === 1 ? '1 step' : n + ' steps', finish: 'Finish', step: (i, n) => `Step ${i} of ${n}`,
       click: x => x ? `Click “${x}”` : 'Click the highlighted item', write: x => x ? `Fill in “${x}”` : 'Fill in the highlighted field',
       done: 'I did it', back: 'Back', skip: 'Skip', listen: 'Listen', translate: 'Translate', translating: 'Translating…', noTranslate: 'Translation is not available in this browser or for this language.',
@@ -14,7 +14,7 @@ globalThis.AIHiveText = (() => {
       privacy: 'What people type is never recorded. The names of buttons and fields are, so remove any step that shows personal information.', empty: 'Keep at least one step.', none: 'No guide to review.'
     },
     pt: {
-      teach: 'Ensinar neste site', teachHelp: 'Faça a tarefa normalmente. Cada clique vira um passo. Se for para outro site, clique no ícone da AI Hive lá para continuar.', moved: x => `A tarefa foi para ${x}. Continue só se você confia neste site.`, resume: 'Continuar aqui', follow: 'Seguir este guia', stop: 'Parar', cancel: 'Cancelar',
+      teach: 'Ensinar neste site', teachHelp: 'Faça a tarefa normalmente. Cada clique vira um passo. Se for para outro site, clique no ícone da AI Hive lá para continuar.', moved: x => `A tarefa foi para ${x}. Continue só se você confia neste site.`, resume: 'Continuar aqui', ready: 'Ver guias prontos', covered: 'Há um aviso na frente disto. Feche o aviso primeiro.', follow: 'Seguir este guia', stop: 'Parar', cancel: 'Cancelar',
       recording: 'Gravando', steps: n => n === 1 ? '1 passo' : n + ' passos', finish: 'Terminar', step: (i, n) => `Passo ${i} de ${n}`,
       click: x => x ? `Clique em “${x}”` : 'Clique no item destacado', write: x => x ? `Preencha “${x}”` : 'Preencha o campo destacado',
       done: 'Já fiz', back: 'Voltar', skip: 'Pular', listen: 'Ouvir', translate: 'Traduzir', translating: 'Traduzindo…', noTranslate: 'A tradução não está disponível neste navegador ou para este idioma.',
@@ -26,7 +26,7 @@ globalThis.AIHiveText = (() => {
       privacy: 'O que a pessoa digita nunca é gravado. Os nomes de botões e campos são, então apague qualquer passo que mostre informação pessoal.', empty: 'Deixe pelo menos um passo.', none: 'Nenhum guia para revisar.'
     },
     es: {
-      teach: 'Enseñar en este sitio', teachHelp: 'Haga la tarea normalmente. Cada clic se convierte en un paso. Si pasa a otro sitio, haga clic allí en el icono de AI Hive para continuar.', moved: x => `La tarea pasó a ${x}. Continúe solo si confía en este sitio.`, resume: 'Continuar aquí', follow: 'Seguir esta guía', stop: 'Parar', cancel: 'Cancelar',
+      teach: 'Enseñar en este sitio', teachHelp: 'Haga la tarea normalmente. Cada clic se convierte en un paso. Si pasa a otro sitio, haga clic allí en el icono de AI Hive para continuar.', moved: x => `La tarea pasó a ${x}. Continúe solo si confía en este sitio.`, resume: 'Continuar aquí', ready: 'Ver guías listas', covered: 'Hay un aviso delante de esto. Ciérrelo primero.', follow: 'Seguir esta guía', stop: 'Parar', cancel: 'Cancelar',
       recording: 'Grabando', steps: n => n === 1 ? '1 paso' : n + ' pasos', finish: 'Terminar', step: (i, n) => `Paso ${i} de ${n}`,
       click: x => x ? `Haga clic en “${x}”` : 'Haga clic en el elemento resaltado', write: x => x ? `Complete “${x}”` : 'Complete el campo resaltado',
       done: 'Ya lo hice', back: 'Volver', skip: 'Saltar', listen: 'Escuchar', translate: 'Traducir', translating: 'Traduciendo…', noTranslate: 'La traducción no está disponible en este navegador o para este idioma.',

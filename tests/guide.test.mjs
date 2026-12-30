@@ -67,6 +67,16 @@ test('a guide keeps only real names of other websites', () => {
   assert.deepEqual(H.hosts(g).map(H.origin), ['https://example.com/*', 'https://login.example.com/*']);
   assert.equal('sites' in H.check(guide()), false);
 });
+test('the ready-made guides are valid', async () => {
+  const all = createRequire(import.meta.url)('../library/guides.json');
+  assert.equal(new Set(all.map(x => x.id)).size, all.length);
+  for (const { id, checked, guide } of all) {
+    assert.match(checked, /^\d{4}-\d\d-\d\d$/, id);
+    const { steps, ...rest } = guide, back = await H.fromLink(await H.toLink(guide));
+    assert.deepEqual(back, { v: 1, ...rest, steps }, id); // nothing was cut or changed
+    assert.ok(guide.url.startsWith('https://'), id);
+  }
+});
 test('a field is found by its label', () => {
   const want = one('<label for="x">Full name</label><input id="x">', 'input');
   assert.equal(H.find(doc('<label for="q">Full name</label><input id="q"><button>Full name</button>'), want)?.id, 'q');

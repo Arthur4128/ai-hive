@@ -18,6 +18,8 @@ Com a AI Hive, você faz a tarefa uma vez no navegador. Os seus cliques viram um
 4. Clique no ícone da AI Hive, escolha **Ensinar neste site** e marque uma consulta.
 5. Clique em **Terminar**, escreva as explicações e copie o link.
 
+Ou experimente um [guia pronto](https://arthur4128.github.io/ai-hive/guides/), como o de entrar na conta gov.br ou consultar a situação do CPF.
+
 Precisa do Chrome 120 ou mais novo, no computador. Ainda não está na Chrome Web Store.
 
 ## Privacidade

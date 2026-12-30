@@ -1,0 +1,21 @@
+name: Send a guide
+description: Share a guide for a public website, so more people can use it.
+title: "Guide: "
+labels: [enhancement]
+body:
+  - type: input
+    id: link
+    attributes: { label: Guide link, description: "Made with AI Hive. It starts with https://arthur4128.github.io/ai-hive/g/#" }
+    validations: { required: true }
+  - type: input
+    id: who
+    attributes: { label: Who does it help, and in which country? }
+    validations: { required: true }
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before sending
+      options:
+        - { label: "It uses the official website, and no step shows personal information.", required: true }
+        - { label: "It stops before any payment or before personal data is sent.", required: true }
+        - { label: "I followed it from start to end and it worked.", required: true }

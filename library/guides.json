@@ -1,0 +1,185 @@
+[
+  {
+    "id": "govbr",
+    "checked": "2026-12-30",
+    "guide": {
+      "title": "Entrar na conta gov.br",
+      "lang": "pt",
+      "url": "https://www.gov.br/pt-br",
+      "sites": [
+        "sso.acesso.gov.br"
+      ],
+      "steps": [
+        {
+          "note": "Se aparecer um aviso de cookies, feche primeiro. Depois clique aqui.",
+          "d": {
+            "tag": "button",
+            "text": "Entrar com gov.br"
+          }
+        },
+        {
+          "note": "Confira se o endereço no alto da tela termina em acesso.gov.br. Digite o seu CPF e clique em Continuar. A sua senha vem na próxima tela: nunca passe a senha para ninguém.",
+          "d": {
+            "tag": "input",
+            "field": true,
+            "id": "accountId",
+            "name": "accountId",
+            "label": "Digite seu CPF"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpf",
+    "checked": "2026-12-30",
+    "guide": {
+      "title": "Consultar a situação do CPF na Receita Federal",
+      "lang": "pt",
+      "url": "https://www.gov.br/pt-br/servicos/consultar-cadastro-de-pessoas-fisicas",
+      "sites": [
+        "servicos.receita.fazenda.gov.br"
+      ],
+      "steps": [
+        {
+          "note": "Abre a consulta gratuita no site da Receita Federal.",
+          "d": {
+            "tag": "a",
+            "text": "Iniciar",
+            "path": "/Servicos/CPF/ConsultaSituacao/ConsultaPublica.asp"
+          }
+        },
+        {
+          "note": "Digite o número do CPF.",
+          "d": {
+            "tag": "input",
+            "field": true,
+            "id": "txtCPF",
+            "name": "txtCPF",
+            "label": "CPF:"
+          }
+        },
+        {
+          "note": "Digite a data de nascimento. Depois confirme que você não é um robô e clique em Consultar.",
+          "d": {
+            "tag": "input",
+            "field": true,
+            "id": "txtDataNascimento",
+            "name": "txtDataNascimento",
+            "label": "Data de Nascimento:"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "evisa",
+    "checked": "2026-12-30",
+    "guide": {
+      "title": "Find your eVisa (UK online immigration status)",
+      "lang": "en",
+      "url": "https://www.gov.uk/",
+      "steps": [
+        {
+          "note": "An eVisa is the online record of your immigration status in the UK.",
+          "d": {
+            "tag": "a",
+            "text": "eVisas: access and use your online immigration status",
+            "path": "/evisa"
+          }
+        },
+        {
+          "note": "The next page explains how to sign in, see your eVisa and get a code to show to an employer or landlord.",
+          "d": {
+            "tag": "a",
+            "text": "View your eVisa and get a share code to prove your immigration status",
+            "path": "/evisa/view-evisa-get-share-code-prove-immigration-status"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gp",
+    "checked": "2026-12-30",
+    "guide": {
+      "title": "Find a doctor (GP) near you in England",
+      "lang": "en",
+      "url": "https://www.nhs.uk/",
+      "steps": [
+        {
+          "note": "GP means the local doctor you see first.",
+          "d": {
+            "tag": "a",
+            "text": "Find a GP",
+            "path": "/service-search/find-a-GP"
+          }
+        },
+        {
+          "note": "Type the postcode of your home, then click Search to see the nearest surgeries.",
+          "d": {
+            "tag": "input",
+            "field": true,
+            "id": "Location",
+            "name": "Location",
+            "label": "Enter a postcode in England"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "visa",
+    "checked": "2026-12-30",
+    "guide": {
+      "title": "Check the status of a US visa application",
+      "lang": "en",
+      "url": "https://www.usa.gov/",
+      "steps": [
+        {
+          "note": "This page has the main topics about visas and living in the US.",
+          "d": {
+            "tag": "a",
+            "text": "Immigration and U.S. citizenship",
+            "path": "/immigration-and-citizenship"
+          }
+        },
+        {
+          "note": "The next page explains which number you need and links to the official status check.",
+          "d": {
+            "tag": "a",
+            "text": "Check the status of your visa application",
+            "path": "/check-status-of-visa"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "sejour",
+    "checked": "2026-12-30",
+    "guide": {
+      "title": "Trouver les informations sur le titre de séjour",
+      "lang": "fr",
+      "url": "https://www.service-public.gouv.fr/",
+      "steps": [
+        {
+          "note": "Fermez d’abord l’avis sur les cookies. Cette rubrique concerne les étrangers en France.",
+          "d": {
+            "tag": "a",
+            "text": "Étranger - Europe",
+            "path": "/particuliers/vosdroits/N19804"
+          }
+        },
+        {
+          "note": "Choisissez ensuite votre situation dans la page suivante.",
+          "d": {
+            "tag": "a",
+            "text": "Titre de séjour et document de circulation",
+            "path": "/particuliers/vosdroits/N110"
+          }
+        }
+      ]
+    }
+  }
+]

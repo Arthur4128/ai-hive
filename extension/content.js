@@ -32,8 +32,16 @@
   const auto = d => (d.field ? t().write : t().click)(d.label || d.text || '');
   const note = i => s.tr?.[i] || s.guide.steps[i].note;
 
+  // A notice in front of the step, such as a cookie banner. The person closes it, because it may ask for a choice.
+  function covered() {
+    const r = s.mode === 'follow' && now?.isConnected && now.getClientRects()[0];
+    const top = r && now.getRootNode().elementFromPoint?.(r.x + r.width / 2, r.y + r.height / 2);
+    return Boolean(top && top !== host && !now.contains(top) && !top.contains(now) && top.closest('label')?.control !== now);
+  }
+
   function draw() {
-    const steps = s.guide.steps, key = JSON.stringify([s.mode, s.at, steps.length, info, !!s.tr, !!now, !now && Date.now() - since > 8000]);
+    const front = covered();
+    const steps = s.guide.steps, key = JSON.stringify([s.mode, s.at, steps.length, info, !!s.tr, !!now, front, !now && Date.now() - since > 8000]);
     if (key === shown) return;
     shown = key; card.replaceChildren();
     if (s.mode === 'teach') {
@@ -47,6 +55,7 @@
     add('p', auto(d));
     if (note(s.at)) add('p', note(s.at), 'note');
     if (!now && Date.now() - since > 8000) add('small', t().missing);
+    if (front) add('p', t().covered, 'note');
     if (info) add('small', info);
     if (d.field) button(t().done, () => move(s.at + 1), true);
     else if (!now) button(t().skip, () => move(s.at + 1));

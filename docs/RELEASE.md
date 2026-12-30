@@ -1,9 +1,7 @@
-Guides can now pass through more than one website.
+Ready-made guides, and clearer help when a notice is in the way.
 
-- A task can move to another address, such as a separate sign-in page, and come back. While teaching, click the AI Hive icon there and choose **Continue here**. The person who follows sees and allows every website at the start.
-- Finds buttons inside web components, and buttons whose text comes from the style sheet. Both were needed for the sign-in button of gov.br.
-- Goes on when a sign-in has several pages, ends with Enter, or was already done.
+- **[Library](https://arthur4128.github.io/ai-hive/guides/):** the first six guides for public services in Brazil, the United Kingdom, the United States and France. Each one was followed on the real website on 30 December 2026.
+- When a cookie banner or another notice covers the next step, the guide says so.
+- A [privacy policy](https://arthur4128.github.io/ai-hive/privacy/).
 
-What people type, including passwords, is still never recorded.
-
-**Install:** download `ai-hive-extension.zip` below, extract it, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `ai-hive` folder.
+**Install:** download `ai-hive-extension.zip` below, extract it, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `ai-hive` folder. The other zip is only for the Chrome Web Store.

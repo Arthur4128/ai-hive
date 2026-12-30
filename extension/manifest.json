@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AI Hive",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Teach a website once. Anyone can follow, in their own language.",
   "minimum_chrome_version": "120",
   "permissions": ["activeTab", "scripting", "storage"],
