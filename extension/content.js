@@ -68,7 +68,7 @@
     const x = r ? Math.max(pad, Math.min(r.left, right)) : right, y = r ? Math.max(pad, Math.min(r.top, low)) : low;
     const spots = [...(r ? [[x, r.bottom + 16], [x, r.top - h - 16], [r.right + 16, y], [r.left - w - 16, y]] : []), [right, low], [pad, low], [right, pad], [pad, pad]];
     if (choose) {
-      const things = [...document.querySelectorAll(H.CLICKABLE)].map(el => el.getBoundingClientRect()).filter(b => b.width && b.height && b.bottom > 0 && b.top < innerHeight);
+      const things = H.clickables(document).map(el => el.getBoundingClientRect()).filter(b => b.width && b.height && b.bottom > 0 && b.top < innerHeight);
       const cost = spots.map(([a, b]) => (a < pad - 1 || b < pad - 1 || a > right + 1 || b > low + 1 ? 1e6 : 0) +
         things.filter(o => o.left < a + w && o.right > a && o.top < b + h && o.bottom > b).length);
       spot = cost.indexOf(Math.min(...cost));
@@ -102,11 +102,11 @@
     const el = target(e);
     if (!el || !e.isTrusted) return;
     if (s.mode === 'teach') {
-      const hit = el.closest(H.CLICKABLE);
+      const hit = H.clickableAt(el);
       if (hit && !(hit.matches('label') && hit.control)) record(hit); // a label also clicks its field
       return;
     }
-    const inside = x => x && (x.contains(el) || el.closest('label')?.control === x);
+    const path = e.composedPath(), inside = x => x && (path.includes(x) || el.closest('label')?.control === x);
     if (s.at >= s.guide.steps.length) return;
     if (!s.guide.steps[s.at].d.field) { if (inside(now) || inside(H.find(document, s.guide.steps[s.at].d, visible))) move(s.at + 1); }
     else { // filled in and went straight to the next step
@@ -117,14 +117,18 @@
   function onInput(e) { const el = target(e); if (el && e.isTrusted && s.mode === 'teach' && H.isField(el)) record(el); }
 
   // A form can be finished without its button: with Enter, or because the person is already signed in.
-  // If the form is gone and the step after it is here, the guide goes on. It never skips anything else.
+  // If the forms are gone and the step after them is here, the guide goes on. It never skips anything else.
   function afterForm() {
-    const steps = s.guide.steps; let i = s.at;
+    const steps = s.guide.steps, here = x => H.find(document, x.d, visible);
     if (now || Date.now() - since < 1000) return 0;
-    while (steps[i]?.d.field) i++;
-    const next = i > 0 && steps[i - 1].d.field && steps[i + 1];
-    if (!next || next.d.field || steps.slice(s.at, i + 1).some(x => H.find(document, x.d, visible))) return 0;
-    return H.find(document, next.d, visible) ? i + 1 : 0;
+    for (let i = s.at; i < steps.length;) {
+      const from = i;
+      while (steps[i]?.d.field) i++;
+      if (!i || !steps[i - 1].d.field || !steps[i + 1] || steps.slice(from, i + 1).some(here)) return 0;
+      if (here(steps[++i])) return i;
+      if (!steps[i].d.field) return 0; // more than one form in a row, such as user first and password later
+    }
+    return 0;
   }
   function look() {
     if (s.mode === 'follow' && s.at < s.guide.steps.length) {

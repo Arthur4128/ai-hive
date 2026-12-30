@@ -2,12 +2,34 @@
 // Shared by the extension, the link page and the tests.
 (root => {
   const SITE = 'https://arthur4128.github.io/ai-hive/';
-  const MAX_STEPS = 60, MAX_BYTES = 200000;
+  const MAX_STEPS = 60, MAX_SITES = 8, MAX_BYTES = 200000;
   const clean = (s, n = 80) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 
   const CLICKABLE = 'a,button,input,select,textarea,summary,label,[role=button],[role=link],[role=tab],[role=menuitem],[role=option],[role=checkbox],[role=radio],[contenteditable=true],[onclick]';
   const isField = el => el.matches('textarea,select,[contenteditable=true]') ||
     (el.matches('input') && !/^(button|submit|reset|image|checkbox|radio|file)$/.test(el.type));
+
+  // Everything that can be clicked, also inside components that keep their contents apart (open shadow roots).
+  function clickables(root) {
+    const out = [...root.querySelectorAll(CLICKABLE)];
+    for (const el of root.querySelectorAll('*')) if (el.shadowRoot && el.id !== 'ai-hive-host') out.push(...clickables(el.shadowRoot));
+    return out;
+  }
+  // The clickable thing around an element, also when it is outside the component of the element.
+  function clickableAt(el) {
+    for (; el; el = el.getRootNode().host) { const hit = el.closest(CLICKABLE); if (hit) return hit; }
+    return null;
+  }
+  // Some buttons have no text of their own: the style sheet writes it.
+  function styleText(el) {
+    const css = el.ownerDocument.defaultView?.getComputedStyle, out = [];
+    if (!css) return '';
+    for (const x of [el, ...el.querySelectorAll('*')].slice(0, 20)) for (const part of ['::before', '::after']) {
+      const m = /^"(.*)"$/.exec(css(x, part).content);
+      if (m && /\p{L}/u.test(m[1])) out.push(m[1]);
+    }
+    return out.join(' ');
+  }
 
   const labelOf = el => {
     if (el.getAttribute('aria-label')) return el.getAttribute('aria-label');
@@ -25,6 +47,7 @@
 
   const describe = el => {
     const d = { tag: el.tagName.toLowerCase(), field: isField(el), id: clean(el.id), name: clean(el.getAttribute('name')), text: clean(textOf(el)), label: clean(labelOf(el)), path: clean(pathOf(el), 200) };
+    if (!d.field && !d.text && !d.label) d.text = clean(styleText(el));
     for (const k in d) if (!d[k]) delete d[k];
     return d;
   };
@@ -59,11 +82,20 @@
   // Finds the element of a step, or null when nothing fits or when it is in doubt.
   // Menus and footers often repeat a link: when all the copies open the same address, any of them is right.
   function find(doc, want, visible = () => true) {
-    const all = [...doc.querySelectorAll(CLICKABLE)].filter(el => !(el.matches('label') && el.control) && visible(el))
+    const all = clickables(doc).filter(el => !(el.matches('label') && el.control) && visible(el))
       .map(el => ({ el, score: score(want, el) })).filter(x => x.score >= .7).sort((a, b) => b.score - a.score);
     if (!all.length) return null;
     const tied = all.filter(x => all[0].score - x.score < .03).map(x => x.el);
     return tied.length === 1 || (tied[0].href && tied.every(el => el.href === tied[0].href)) ? tied[0] : null;
+  }
+
+  // Some tasks pass through another website, such as a separate sign-in page. The guide lists them, so the person sees and allows each one.
+  const okSite = h => { try { return typeof h === 'string' && /^[a-z0-9.-]+$/.test(h) && new URL('https://' + h).hostname === h; } catch { return false; } };
+  const hosts = g => [new URL(g.url).hostname, ...(g.sites || [])];
+  const origin = host => `${/(^|\.)localhost$/.test(host) ? 'http' : 'https'}://${host}/*`;
+  function addSite(g, url) {
+    const h = new URL(url).hostname;
+    if (okSite(h) && !hosts(g).includes(h) && (g.sites || []).length < MAX_SITES) (g.sites ||= []).push(h);
   }
 
   // Guides come from other people: keep only what we know, with limits.
@@ -71,6 +103,7 @@
     if (!g || !Array.isArray(g.steps) || !g.steps.length || g.steps.length > MAX_STEPS) throw new Error('bad guide');
     const u = new URL(g.url);
     if (u.protocol !== 'https:' && !(u.protocol === 'http:' && u.hostname === 'localhost')) throw new Error('bad address');
+    const sites = [...new Set(Array.isArray(g.sites) ? g.sites : [])].filter(h => okSite(h) && h !== u.hostname).slice(0, MAX_SITES);
     return {
       v: 1, title: clean(g.title, 120) || u.hostname, lang: /^[a-z]{2,3}$/.test(g.lang) ? g.lang : 'en',
       url: u.origin + u.pathname, // no query or hash: they can carry personal data
@@ -80,7 +113,8 @@
         for (const k of ['id', 'name', 'text', 'label']) if (clean(s?.d?.[k])) d[k] = clean(s.d[k]);
         if (clean(s?.d?.path)) d.path = clean(s.d.path, 200);
         return { note: clean(s?.note, 400), d };
-      })
+      }),
+      ...(sites.length && { sites })
     };
   }
 
@@ -108,7 +142,7 @@
   const toLink = async g => SITE + 'g/#' + await encode(g);
   const fromLink = async link => { const i = String(link).indexOf('/g/#'); if (i < 0) throw new Error('not a guide'); return decode(String(link).slice(i + 4)); };
 
-  const api = { SITE, CLICKABLE, clean, isField, describe, similar, find, check, encode, decode, toLink, fromLink };
+  const api = { SITE, clickables, clickableAt, clean, isField, describe, similar, find, hosts, origin, addSite, check, encode, decode, toLink, fromLink };
   root.AIHive = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(globalThis);

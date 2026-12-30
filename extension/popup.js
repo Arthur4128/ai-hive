@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id), send = m => chrome.runtime.sendMess
 let lang, tab, guide;
 const t = () => AIHiveText.t(lang);
 const say = text => { $('msg').textContent = text; $('msg').hidden = !text; };
-const host = () => new URL(guide.url).hostname;
+const host = () => AIHive.hosts(guide).join(', ');
 
 function texts() {
   document.documentElement.lang = lang;
@@ -12,8 +12,10 @@ function texts() {
 function offer(g) { guide = g; say(''); $('title').textContent = g.title; $('offer').hidden = false; $('start').hidden = true; texts(); }
 
 async function begin(mode, g) {
-  const u = new URL(g.url), origins = [`${u.protocol}//${u.hostname}/*`];
-  await send({ type: 'pending', p: { mode, tabId: tab.id, lang, guide: g } });
+  await allow({ mode, tabId: tab.id, lang, guide: g }, AIHive.hosts(g).map(AIHive.origin));
+}
+async function allow(p, origins) {
+  await send({ type: 'pending', p });
   if (await chrome.permissions.request({ origins })) { await send({ type: 'go' }); window.close(); }
   else { await send({ type: 'forget' }); say(t().denied); }
 }
@@ -40,6 +42,7 @@ $('teach').onclick = () => {
 };
 $('follow').onclick = () => begin('follow', guide).catch(() => say(t().blocked));
 $('open').onclick = () => AIHive.fromLink($('link').value).then(offer, () => say(t().bad));
+$('resume').onclick = () => allow({ mode: 'resume', tabId: tab.id }, [AIHive.origin(new URL(tab.url).hostname)]).catch(() => say(t().blocked));
 $('stop').onclick = async () => {
   await send({ type: 'stop', tabId: tab.id });
   await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => window.__aiHive?.() }).catch(() => {});
@@ -53,6 +56,10 @@ $('lang').onchange = async e => { lang = e.target.value; await chrome.storage.lo
   $('lang').value = lang;
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   texts(); list();
-  if (await send({ type: 'get', tabId: tab.id })) { $('active').hidden = false; $('start').hidden = true; }
+  if (await send({ type: 'get', tabId: tab.id })) {
+    $('active').hidden = false; $('start').hidden = true;
+    const here = /^https?:/.test(tab.url || '') && new URL(tab.url).hostname;
+    if (here && !await chrome.permissions.contains({ origins: [AIHive.origin(here)] }).catch(() => true)) { $('movedTo').textContent = t().moved(here); $('moved').hidden = false; }
+  }
   else if (tab.url?.startsWith(AIHive.SITE + 'g/#')) AIHive.fromLink(tab.url).then(offer, () => say(t().bad));
 })();

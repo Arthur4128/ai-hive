@@ -48,8 +48,8 @@ It needs Chrome 120 or newer on a computer. It is not in the Chrome Web Store ye
 ## What it cannot do yet
 
 - Phones. It works only on computers.
-- Guides that pass through more than one website, including those that sign in at a different address.
-- Content inside frames (`iframe`) and some components that hide their insides.
+- Continue by itself on a second website while you teach. When the task moves to another address, such as a separate sign-in page, click the AI Hive icon there and choose **Continue here**. People who follow the guide allow all its websites at the start.
+- Content inside frames (`iframe`) and components that are closed to extensions.
 - Two identical buttons on the same page: it will say it cannot find the step.
 - Notices that cover the page, such as cookie banners: the person has to close them first.
 - Everything on the web. In December 2026 we taught and followed short guides on GOV.UK, NHS, USA.gov, gov.br and Wikipedia in Chrome 159, and one English to Portuguese translation worked. Other websites and languages will show new problems. [Tell us what broke](https://github.com/Arthur4128/ai-hive/issues).

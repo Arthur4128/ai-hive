@@ -32,7 +32,7 @@ Um guia pode abrir qualquer site, por isso o endereço aparece antes. **Siga só
 
 ## O que ainda não faz
 
-Não funciona no celular, em guias que passam por mais de um site (inclusive quando o login fica em outro endereço), nem dentro de `iframe`. Avisos que cobrem a página, como os de cookies, precisam ser fechados antes. Em dezembro de 2026, ensinamos e seguimos guias curtos no GOV.UK, NHS, USA.gov, gov.br e Wikipédia no Chrome 159, e uma tradução do inglês para o português funcionou. Outros sites e idiomas vão mostrar problemas novos. [Conte o que deu errado](https://github.com/Arthur4128/ai-hive/issues).
+Não funciona no celular, nem dentro de `iframe`. Se a tarefa que você está ensinando for para outro endereço, como um login separado, clique no ícone da AI Hive lá e escolha **Continuar aqui**. Quem segue o guia autoriza todos os sites no começo. Avisos que cobrem a página, como os de cookies, precisam ser fechados antes. Em dezembro de 2026, ensinamos e seguimos guias curtos no GOV.UK, NHS, USA.gov, gov.br e Wikipédia no Chrome 159, e uma tradução do inglês para o português funcionou. Outros sites e idiomas vão mostrar problemas novos. [Conte o que deu errado](https://github.com/Arthur4128/ai-hive/issues).
 
 ## Ajudar
 

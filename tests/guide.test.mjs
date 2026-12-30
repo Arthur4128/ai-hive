@@ -54,6 +54,19 @@ test('repeated links are fine only when they open the same address', () => {
   assert.equal(H.find(doc('<a id="top" href="/help">Help</a><a href="/help">Help</a>'), want)?.id, 'top');
   assert.equal(H.find(doc('<a href="https://one.example/help">Help</a><a href="https://two.example/help">Help</a>'), want), null);
 });
+test('buttons inside components are found', () => {
+  const make = id => { const d = doc('<div id="box"></div><button>Other</button>'); d.querySelector('#box').attachShadow({ mode: 'open' }).innerHTML = `<button id="${id}"><span>Sign in with your account</span></button>`; return d; };
+  const inner = make('a').querySelector('#box').shadowRoot;
+  const want = H.describe(H.clickableAt(inner.querySelector('span')));
+  assert.equal(want.text, 'Sign in with your account');
+  assert.equal(H.find(make('b'), want)?.id, 'b');
+});
+test('a guide keeps only real names of other websites', () => {
+  const g = H.check(guide({ sites: ['login.example.com', 'login.example.com', 'example.com', 'bad host', 'a/b', 'x@y.com', 7, 'javascript:1'] }));
+  assert.deepEqual(g.sites, ['login.example.com']);
+  assert.deepEqual(H.hosts(g).map(H.origin), ['https://example.com/*', 'https://login.example.com/*']);
+  assert.equal('sites' in H.check(guide()), false);
+});
 test('a field is found by its label', () => {
   const want = one('<label for="x">Full name</label><input id="x">', 'input');
   assert.equal(H.find(doc('<label for="q">Full name</label><input id="q"><button>Full name</button>'), want)?.id, 'q');

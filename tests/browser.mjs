@@ -8,12 +8,15 @@ import assert from 'node:assert/strict';
 
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.gif': 'image/gif' };
 const server = createServer((q, r) => {
-  // A small website with a login, for step 7.
+  // A small website whose login is on another website, for step 7.
   const path = q.url.split('?')[0], signedIn = /sid=1/.test(q.headers.cookie || '');
   const page = body => r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end('<!DOCTYPE html><title>Login</title>' + body);
   const to = (location, cookie) => r.writeHead(303, { location, ...(cookie && { 'set-cookie': cookie }) }).end();
-  if (path === '/logout') return to('/login', 'sid=; Max-Age=0; Path=/');
-  if (path === '/login') return q.method === 'POST' ? to('/account', 'sid=1; Path=/') : signedIn ? to('/account') : page('<form method="post"><label>User <input name="user"></label><label>Password <input type="password" name="pass"></label><button>Sign in</button></form>');
+  const onLogin = q.headers.host.startsWith('login.'), loginSite = base.replace('localhost', 'login.localhost');
+  if (path === '/start') return page('<a href="/login">Enter</a>');
+  if (path === '/logout') return to('/start', 'sid=; Max-Age=0; Path=/');
+  if (path === '/back') return to('/account', 'sid=1; Path=/');
+  if (path === '/login') return q.method === 'POST' ? to(base + 'back') : signedIn ? to('/account') : !onLogin ? to(loginSite + 'login') : page('<form method="post"><label>User <input name="user"></label><label>Password <input type="password" name="pass"></label><button>Sign in</button></form>');
   if (path === '/account') return signedIn ? page('<a href="/login">Appointments</a>') : to('/login');
   let p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (/[\\/]$/.test(p)) p += 'index.html';
   try { const b = readFileSync(join('_site', p)); r.writeHead(200, { 'content-type': types[extname(p)] || 'text/plain' }).end(b); } catch { r.writeHead(404).end(); }
@@ -25,7 +28,7 @@ const base = `http://localhost:${server.address().port}/`;
 const dir = mkdtempSync(join(tmpdir(), 'ai-hive-'));
 cpSync('extension', dir, { recursive: true });
 const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json')));
-writeFileSync(join(dir, 'manifest.json'), JSON.stringify({ ...manifest, host_permissions: ['http://localhost/*'] }));
+writeFileSync(join(dir, 'manifest.json'), JSON.stringify({ ...manifest, host_permissions: ['http://*.localhost/*'] }));
 
 const ctx = await chromium.launchPersistentContext('', { channel: 'chromium', viewport: { width: 1000, height: 640 }, args: [`--disable-extensions-except=${dir}`, `--load-extension=${dir}`] });
 ctx.setDefaultTimeout(8000);
@@ -121,23 +124,27 @@ try {
 
   // 7. A login: what is typed stays out, and the form may end with Enter or not appear at all
   await other.goto(base + 'logout');
-  await begin(other, 'teach', 'en', { title: 'Sign in', lang: 'en', url: base + 'login', steps: [] });
+  await begin(other, 'teach', 'en', { title: 'Sign in', lang: 'en', url: base + 'start', steps: [] });
   await says(other, '0 steps');
+  await other.getByRole('link', { name: 'Enter' }).click(); await says(other, '1 step');
   await other.getByLabel('User').click(); await other.keyboard.type('secret.user');
   await other.getByLabel('Password').click(); await other.keyboard.type('Secret-pass-9');
-  await says(other, '2 steps');
-  await other.getByRole('button', { name: 'Sign in' }).click(); await says(other, '3 steps');
-  await other.getByRole('link', { name: 'Appointments' }).click(); await says(other, '4 steps');
+  await says(other, '3 steps');
+  await other.getByRole('button', { name: 'Sign in' }).click(); await says(other, '4 steps');
+  await other.getByRole('link', { name: 'Appointments' }).click(); await says(other, '5 steps');
   const stored = await (await worker()).evaluate(async () => (await chrome.storage.session.get('tabs')).tabs);
   assert.ok(!/secret/i.test(JSON.stringify(stored)), 'the login must not be stored');
   const login = Object.values(stored).find(x => x.mode === 'teach').guide;
+  assert.deepEqual(login.sites, ['login.localhost']);
   await card(other).getByRole('button', { name: 'Cancel' }).click();
   await other.goto(base + 'logout');
-  await begin(other, 'follow', 'en', login); await says(other, 'Step 1 of 4');
+  await begin(other, 'follow', 'en', login); await says(other, 'Step 1 of 5');
+  await other.getByRole('link', { name: 'Enter' }).click(); await says(other, 'Step 2 of 5');
   await other.getByLabel('User').fill('a'); await other.getByLabel('Password').fill('b'); await other.keyboard.press('Enter');
-  await other.waitForURL('**/account'); await says(other, 'Step 4 of 4');
+  await other.waitForURL('**/account'); await says(other, 'Step 5 of 5');
   await begin(other, 'follow', 'en', login); // already signed in
-  await other.waitForURL('**/account'); await says(other, 'Step 4 of 4');
+  await says(other, 'Step 1 of 5'); await other.getByRole('link', { name: 'Enter' }).click();
+  await other.waitForURL('**/account'); await says(other, 'Step 5 of 5');
 
   const hasTranslator = await (await worker()).evaluate(async () => {
     const [tab] = await chrome.tabs.query({ active: true, url: 'http://localhost/*' });
