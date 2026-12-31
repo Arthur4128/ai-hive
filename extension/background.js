@@ -10,7 +10,7 @@ const save = tabs => chrome.storage.session.set({ tabs });
 const same = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
 
 const inject = tabId => chrome.scripting.executeScript({ target: { tabId }, files: ['guide.js', 'i18n.js', 'content.js'] })
-  .then(() => true, e => { console.warn('AI Hive cannot run on this page:', e.message); return false; })
+  .then(() => true, e => { console.warn('Clickwaggle cannot run on this page:', e.message); return false; })
   // "!" on the icon: the task moved to a website that was not allowed yet, and the menu offers to continue there
   .then(ok => chrome.action.setBadgeText({ tabId, text: ok ? '' : '!' }).catch(() => {}));
 
@@ -38,7 +38,7 @@ const actions = {
     const tabs = await all(), s = tabs[tabId];
     if (s?.mode !== 'teach') return null;
     const last = s.guide.steps.at(-1);
-    if (s.guide.steps.length < 60 && !same(last?.d, m.d)) { s.guide.steps.push({ note: '', d: m.d }); AIHive.addSite(s.guide, sender.url); }
+    if (s.guide.steps.length < 60 && !same(last?.d, m.d)) { s.guide.steps.push({ note: '', d: m.d }); Clickwaggle.addSite(s.guide, sender.url); }
     await save(tabs);
     return s;
   }),

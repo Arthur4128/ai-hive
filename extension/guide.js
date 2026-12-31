@@ -1,7 +1,8 @@
 // What a guide is, how it travels in a link, and how a step finds its element again.
 // Shared by the extension, the link page and the tests.
 (root => {
-  const SITE = 'https://arthur4128.github.io/ai-hive/';
+  const SITE = 'https://arthur4128.github.io/clickwaggle/';
+  const OLD_SITE = 'https://arthur4128.github.io/ai-hive/'; // the address before the new name, for links already shared
   const MAX_STEPS = 60, MAX_SITES = 8, MAX_BYTES = 200000;
   const clean = (s, n = 80) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 
@@ -12,7 +13,7 @@
   // Everything that can be clicked, also inside components that keep their contents apart (open shadow roots).
   function clickables(root) {
     const out = [...root.querySelectorAll(CLICKABLE)];
-    for (const el of root.querySelectorAll('*')) if (el.shadowRoot && el.id !== 'ai-hive-host') out.push(...clickables(el.shadowRoot));
+    for (const el of root.querySelectorAll('*')) if (el.shadowRoot && el.id !== 'clickwaggle-host') out.push(...clickables(el.shadowRoot));
     return out;
   }
   // The clickable thing around an element, also when it is outside the component of the element.
@@ -142,7 +143,9 @@
   const toLink = async g => SITE + 'g/#' + await encode(g);
   const fromLink = async link => { const i = String(link).indexOf('/g/#'); if (i < 0) throw new Error('not a guide'); return decode(String(link).slice(i + 4)); };
 
-  const api = { SITE, clickables, clickableAt, clean, isField, describe, similar, find, hosts, origin, addSite, check, encode, decode, toLink, fromLink };
-  root.AIHive = api;
+  const isLink = url => [SITE, OLD_SITE].some(s => String(url).startsWith(s + 'g/#'));
+
+  const api = { SITE, isLink, clickables, clickableAt, clean, isField, describe, similar, find, hosts, origin, addSite, check, encode, decode, toLink, fromLink };
+  root.Clickwaggle = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(globalThis);

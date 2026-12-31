@@ -1,6 +1,6 @@
 {
-  "name": "ai-hive",
-  "version": "0.3.0",
+  "name": "clickwaggle",
+  "version": "0.4.0",
   "private": true,
   "license": "MIT",
   "scripts": {

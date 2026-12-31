@@ -67,6 +67,12 @@ test('a guide keeps only real names of other websites', () => {
   assert.deepEqual(H.hosts(g).map(H.origin), ['https://example.com/*', 'https://login.example.com/*']);
   assert.equal('sites' in H.check(guide()), false);
 });
+test('links made before the new name still open', async () => {
+  const link = await H.toLink(guide()), old = link.replace('/clickwaggle/', '/ai-hive/');
+  assert.ok(H.isLink(link) && H.isLink(old) && old !== link);
+  assert.deepEqual(await H.fromLink(old), await H.fromLink(link));
+  assert.ok(!H.isLink('https://example.com/ai-hive/g/#x') && !H.isLink(undefined));
+});
 test('the ready-made guides are valid', async () => {
   const all = createRequire(import.meta.url)('../library/guides.json');
   assert.equal(new Set(all.map(x => x.id)).size, all.length);

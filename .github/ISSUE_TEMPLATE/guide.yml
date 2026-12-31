@@ -5,7 +5,7 @@ labels: [enhancement]
 body:
   - type: input
     id: link
-    attributes: { label: Guide link, description: "Made with AI Hive. It starts with https://arthur4128.github.io/ai-hive/g/#" }
+    attributes: { label: Guide link, description: "Made with Clickwaggle. It starts with https://arthur4128.github.io/clickwaggle/g/#" }
     validations: { required: true }
   - type: input
     id: who

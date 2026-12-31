@@ -1,6 +1,6 @@
 # Chrome Web Store: everything to paste
 
-**Upload:** `chrome-web-store.zip` from the [latest release](https://github.com/Arthur4128/ai-hive/releases/latest).
+**Upload:** `chrome-web-store.zip` from the [latest release](https://github.com/Arthur4128/clickwaggle/releases/latest).
 **Images:** `screenshot-1.png`, `screenshot-2.png`, `screenshot-3.png` (1280 x 800) and `promo.png` (440 x 280), in this folder. The icon is `extension/icons/128.png`.
 
 ## Listing
@@ -9,18 +9,18 @@
 |---|---|
 | Category | Accessibility |
 | Language | English |
-| Homepage | https://arthur4128.github.io/ai-hive/ |
-| Support | https://github.com/Arthur4128/ai-hive/issues |
-| Privacy policy | https://arthur4128.github.io/ai-hive/privacy/ |
+| Homepage | https://arthur4128.github.io/clickwaggle/ |
+| Support | https://github.com/Arthur4128/clickwaggle/issues |
+| Privacy policy | https://arthur4128.github.io/clickwaggle/privacy/ |
 
 **Description (English)**
 
 > Teach a website once. Anyone can follow, in their own language.
 >
-> Do a task on a website as usual. AI Hive turns your clicks into a guide that you share with a link. The other person sees, on the real website, where to click next. They always do the clicking.
+> Do a task on a website as usual. Clickwaggle turns your clicks into a guide that you share with a link. The other person sees, on the real website, where to click next. They always do the clicking.
 >
 > - Add short explanations to each step
-> - Buttons and basic instructions in English, Portuguese and Spanish
+> - Buttons and basic instructions in English, Portuguese, Spanish and Turkish
 > - Explanations can be translated by the translator built into Chrome, when it is available
 > - Text and voice
 > - Works across websites, such as a separate sign-in page
@@ -28,16 +28,16 @@
 >
 > Private by design: what people type is never recorded, there is no account and no server, and the extension asks before it works on each website.
 >
-> Free and open source. AI Hive is not connected to the websites in its guides.
+> Free and open source. Clickwaggle is not connected to the websites in its guides.
 
 **Descrição (português)**
 
 > Ensine um site uma vez. Qualquer pessoa consegue seguir, no idioma dela.
 >
-> Faça a tarefa normalmente. A AI Hive transforma os seus cliques em um guia que você envia por link. A outra pessoa vê, no site de verdade, onde clicar. Ela sempre dá os cliques.
+> Faça a tarefa normalmente. A Clickwaggle transforma os seus cliques em um guia que você envia por link. A outra pessoa vê, no site de verdade, onde clicar. Ela sempre dá os cliques.
 >
 > - Explicações curtas em cada passo
-> - Botões e instruções básicas em português, inglês e espanhol
+> - Botões e instruções básicas em português, inglês, espanhol e turco
 > - As explicações podem ser traduzidas pelo tradutor do próprio Chrome, quando disponível
 > - Texto e voz
 > - Funciona quando a tarefa passa por outro site, como um login separado
@@ -45,7 +45,7 @@
 >
 > O que a pessoa digita nunca é gravado. Não há conta nem servidor, e a extensão pede permissão para cada site.
 >
-> Grátis e de código aberto. A AI Hive não tem ligação com os sites dos guias.
+> Grátis e de código aberto. A Clickwaggle não tem ligação com os sites dos guias.
 
 ## Privacy tab
 

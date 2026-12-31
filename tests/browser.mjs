@@ -25,7 +25,7 @@ await new Promise(r => server.on('listening', r));
 const base = `http://localhost:${server.address().port}/`;
 
 // Tests cannot click Chrome's own permission window, so this copy is allowed on localhost from the start.
-const dir = mkdtempSync(join(tmpdir(), 'ai-hive-'));
+const dir = mkdtempSync(join(tmpdir(), 'clickwaggle-'));
 cpSync('extension', dir, { recursive: true });
 const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json')));
 writeFileSync(join(dir, 'manifest.json'), JSON.stringify({ ...manifest, host_permissions: ['http://*.localhost/*'] }));
@@ -43,7 +43,7 @@ const begin = async (page, mode, lang, guide) => {
 mkdirSync('shots', { recursive: true });
 let n = 0;
 const shot = async page => { await page.waitForTimeout(400); await page.screenshot({ path: `shots/${String(++n).padStart(2, '0')}.png` }); };
-const card = page => page.locator('#ai-hive-host #card');
+const card = page => page.locator('#clickwaggle-host #card');
 const says = async (page, text) => { await card(page).getByText(text).first().waitFor({ timeout: 12000 }); };
 
 let failed = false;
@@ -71,7 +71,7 @@ try {
   await editor.locator('#copy').click();
   await editor.locator('#link').waitFor();
   const link = await editor.locator('#link').inputValue(), code = link.split('#')[1];
-  const guide = await editor.evaluate(l => AIHive.fromLink(l), link);
+  const guide = await editor.evaluate(l => Clickwaggle.fromLink(l), link);
   assert.ok(!JSON.stringify(guide).includes('Secret'), 'what was typed must not be in the guide');
   console.log('link length:', link.length);
 
@@ -112,7 +112,7 @@ try {
   await says(other, 'Done!'); await shot(other);
   await card(other).getByRole('button', { name: 'Close' }).click();
   await other.reload(); await other.waitForTimeout(800);
-  assert.equal(await other.locator('#ai-hive-host').count(), 0, 'nothing stays after the guide ends');
+  assert.equal(await other.locator('#clickwaggle-host').count(), 0, 'nothing stays after the guide ends');
 
   // 6. Portuguese, and going straight from a field to the next button
   await begin(other, 'follow', 'pt', guide);

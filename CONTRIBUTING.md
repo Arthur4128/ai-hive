@@ -2,7 +2,7 @@
 
 **Found a website where it fails?** Open an issue with the address, the step that failed and your Chrome version. Remove personal data from screenshots.
 
-**Found a security or privacy problem?** Please use [a private report](https://github.com/Arthur4128/ai-hive/security/advisories/new) instead of a public issue.
+**Found a security or privacy problem?** Please use [a private report](https://github.com/Arthur4128/clickwaggle/security/advisories/new) instead of a public issue.
 
 **Changing the code**
 

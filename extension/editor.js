@@ -1,14 +1,14 @@
 const $ = id => document.getElementById(id);
 (async () => {
-  const { draft, lang = AIHiveText.own() } = await chrome.storage.local.get(['draft', 'lang']);
-  const t = AIHiveText.t(lang);
+  const { draft, lang = ClickwaggleText.own() } = await chrome.storage.local.get(['draft', 'lang']);
+  const t = ClickwaggleText.t(lang);
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t[e.dataset.t]);
   if (!draft) { $('form').hidden = true; $('msg').textContent = t.none; return; }
   const guide = draft;
   guide.key ||= crypto.randomUUID();
   $('title').value = guide.title;
-  $('lang').replaceChildren(...Object.entries(AIHiveText.LANGS).map(([k, v]) => new Option(v, k)));
+  $('lang').replaceChildren(...Object.entries(ClickwaggleText.LANGS).map(([k, v]) => new Option(v, k)));
   $('lang').value = guide.lang;
 
   function draw() {
@@ -29,7 +29,7 @@ const $ = id => document.getElementById(id);
   $('copy').onclick = async () => {
     if (!guide.steps.length) { $('msg').textContent = t.empty; return; }
     guide.title = $('title').value; guide.lang = $('lang').value;
-    const link = await AIHive.toLink(guide), done = { ...AIHive.check(guide), key: guide.key };
+    const link = await Clickwaggle.toLink(guide), done = { ...Clickwaggle.check(guide), key: guide.key };
     const { guides = [] } = await chrome.storage.local.get('guides');
     await chrome.storage.local.set({ draft: done, guides: [done, ...guides.filter(g => g.key !== done.key)] });
     $('link').value = link; $('link').hidden = false;
