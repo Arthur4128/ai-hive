@@ -1,8 +1,8 @@
 const $ = id => document.getElementById(id), send = m => chrome.runtime.sendMessage(m);
 let lang, tab, guide;
-const t = () => ClickwaggleText.t(lang);
+const t = () => AIHiveText.t(lang);
 const say = text => { $('msg').textContent = text; $('msg').hidden = !text; };
-const host = () => Clickwaggle.hosts(guide).join(', ');
+const host = () => AIHive.hosts(guide).join(', ');
 
 function texts() {
   document.documentElement.lang = lang;
@@ -12,7 +12,7 @@ function texts() {
 function offer(g) { guide = g; say(''); $('title').textContent = g.title; $('offer').hidden = false; $('start').hidden = true; texts(); }
 
 async function begin(mode, g) {
-  await allow({ mode, tabId: tab.id, lang, guide: g }, Clickwaggle.hosts(g).map(Clickwaggle.origin));
+  await allow({ mode, tabId: tab.id, lang, guide: g }, AIHive.hosts(g).map(AIHive.origin));
 }
 async function allow(p, origins) {
   await send({ type: 'pending', p });
@@ -41,25 +41,25 @@ $('teach').onclick = () => {
   begin('teach', { title: tab.title || '', lang, url: u.origin + u.pathname, steps: [] }).catch(() => say(t().blocked));
 };
 $('follow').onclick = () => begin('follow', guide).catch(() => say(t().blocked));
-$('open').onclick = () => Clickwaggle.fromLink($('link').value).then(offer, () => say(t().bad));
-$('resume').onclick = () => allow({ mode: 'resume', tabId: tab.id }, [Clickwaggle.origin(new URL(tab.url).hostname)]).catch(() => say(t().blocked));
+$('open').onclick = () => AIHive.fromLink($('link').value).then(offer, () => say(t().bad));
+$('resume').onclick = () => allow({ mode: 'resume', tabId: tab.id }, [AIHive.origin(new URL(tab.url).hostname)]).catch(() => say(t().blocked));
 $('stop').onclick = async () => {
   await send({ type: 'stop', tabId: tab.id });
-  await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => window.__clickwaggle?.() }).catch(() => {});
+  await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => window.__aiHive?.() }).catch(() => {});
   window.close();
 };
 $('lang').onchange = async e => { lang = e.target.value; await chrome.storage.local.set({ lang }); texts(); list(); };
 
 (async () => {
-  lang = (await chrome.storage.local.get('lang')).lang || ClickwaggleText.own();
-  $('lang').replaceChildren(...Object.entries(ClickwaggleText.LANGS).map(([k, v]) => new Option(v, k)));
+  lang = (await chrome.storage.local.get('lang')).lang || AIHiveText.own();
+  $('lang').replaceChildren(...Object.entries(AIHiveText.LANGS).map(([k, v]) => new Option(v, k)));
   $('lang').value = lang;
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   texts(); list();
   if (await send({ type: 'get', tabId: tab.id })) {
     $('active').hidden = false; $('start').hidden = true;
     const here = /^https?:/.test(tab.url || '') && new URL(tab.url).hostname;
-    if (here && !await chrome.permissions.contains({ origins: [Clickwaggle.origin(here)] }).catch(() => true)) { $('movedTo').textContent = t().moved(here); $('moved').hidden = false; }
+    if (here && !await chrome.permissions.contains({ origins: [AIHive.origin(here)] }).catch(() => true)) { $('movedTo').textContent = t().moved(here); $('moved').hidden = false; }
   }
-  else if (Clickwaggle.isLink(tab.url)) Clickwaggle.fromLink(tab.url).then(offer, () => say(t().bad));
+  else if (tab.url?.startsWith(AIHive.SITE + 'g/#')) AIHive.fromLink(tab.url).then(offer, () => say(t().bad));
 })();

@@ -1,9 +1,8 @@
-AI Hive is now called **Clickwaggle**. It does the same things.
+AI Hive is now called **Clickwaggle**. Only the name changed: the address, the guide links and the way it works are the same.
 
-- New address: https://arthur4128.github.io/clickwaggle/
-- Guide links made with the old name: install this version and paste the link in the extension menu.
+- If you already use it, you do not need to do anything. Your extension and your links keep working.
 - The interface also speaks Turkish, thanks to @brawlokan12-maker.
 
-**Coming from AI Hive?** The new version is a separate folder. Copy the links of your guides before you remove the old extension, because removing it deletes them.
+**To get the new name without losing your guides:** replace the files inside the folder you already use, then click the reload button of the extension in `chrome://extensions`. Do not remove the extension, because that deletes your guides.
 
-**Install:** download `clickwaggle-extension.zip` below, extract it, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `clickwaggle` folder. The other zip is only for the Chrome Web Store.
+**Install:** download `ai-hive-extension.zip` below, extract it, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `ai-hive` folder. The other zip is only for the Chrome Web Store.

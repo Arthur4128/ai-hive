@@ -13,8 +13,8 @@ put('title', t[0]); put('intro', t[1]); put('note', t[4]); put('send', t[5]);
   document.getElementById('list').append(...await Promise.all(all.map(async ({ checked, guide }) => {
     const card = document.createElement('article'), h = document.createElement('h2'), p = document.createElement('p'), a = document.createElement('a');
     card.className = 'card'; h.textContent = guide.title; h.lang = guide.lang;
-    p.textContent = `${Clickwaggle.hosts(guide).join(', ')} · ${names.of(guide.lang)} · ${t[6](guide.steps.length)} · ${t[3]} ${new Date(checked + 'T12:00').toLocaleDateString(known)}`;
-    a.className = 'b main'; a.href = '../g/#' + await Clickwaggle.encode(guide); a.textContent = t[2];
+    p.textContent = `${AIHive.hosts(guide).join(', ')} · ${names.of(guide.lang)} · ${t[6](guide.steps.length)} · ${t[3]} ${new Date(checked + 'T12:00').toLocaleDateString(known)}`;
+    a.className = 'b main'; a.href = '../g/#' + await AIHive.encode(guide); a.textContent = t[2];
     a.setAttribute('aria-label', `${t[2]}: ${guide.title}`);
     card.append(h, p, a);
     return card;

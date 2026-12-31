@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mv extension clickwaggle && zip -r clickwaggle-extension.zip clickwaggle
+      - run: mv extension ai-hive && zip -r ai-hive-extension.zip ai-hive
       # The Chrome Web Store wants the manifest at the top of the file
-      - run: cd clickwaggle && zip -r ../chrome-web-store.zip .
+      - run: cd ai-hive && zip -r ../chrome-web-store.zip .
       - env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "$GITHUB_REF_NAME" clickwaggle-extension.zip chrome-web-store.zip --title "Clickwaggle $GITHUB_REF_NAME" --notes-file docs/RELEASE.md
+        run: gh release create "$GITHUB_REF_NAME" ai-hive-extension.zip chrome-web-store.zip --title "Clickwaggle $GITHUB_REF_NAME" --notes-file docs/RELEASE.md

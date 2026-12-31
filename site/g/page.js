@@ -7,8 +7,8 @@ const lang = (navigator.language || 'en').slice(0, 2), t = T[lang] || T.en, put 
 document.documentElement.lang = T[lang] ? lang : 'en';
 async function show() {
   try {
-    const g = await Clickwaggle.decode(location.hash.slice(1));
-    put('lead', t[0]); put('title', g.title); put('where', `${t[1]} ${Clickwaggle.hosts(g).join(', ')}. ${t[2]}`);
+    const g = await AIHive.decode(location.hash.slice(1));
+    put('lead', t[0]); put('title', g.title); put('where', `${t[1]} ${AIHive.hosts(g).join(', ')}. ${t[2]}`);
     put('howTitle', t[3]); put('a', t[4]); put('b', t[5]); put('c', t[6]); put('install', t[7]);
     document.getElementById('steps').replaceChildren(...g.steps.map(s => {
       const li = document.createElement('li'), name = s.d.label || s.d.text || '…';

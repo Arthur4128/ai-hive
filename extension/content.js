@@ -1,9 +1,9 @@
 // Runs only in a tab where the person started a guide.
 (async () => {
-  if (window.__clickwaggle) return window.__clickwaggle();
-  const H = Clickwaggle, send = m => chrome.runtime.sendMessage(m).catch(() => null);
+  if (window.__aiHive) return window.__aiHive();
+  const H = AIHive, send = m => chrome.runtime.sendMessage(m).catch(() => null);
   const host = document.createElement('div');
-  host.id = 'clickwaggle-host';
+  host.id = 'ai-hive-host';
   host.style.cssText = 'all:initial;position:fixed;inset:0;z-index:2147483647;pointer-events:none';
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>
@@ -16,14 +16,14 @@
   </style><div id="ring"></div><div id="card" role="status"></div>`;
   const ring = root.getElementById('ring'), card = root.getElementById('card');
   let s = null, now = null, since = 0, info = '', shown = '', timer = 0;
-  const t = () => ClickwaggleText.t(s.lang);
+  const t = () => AIHiveText.t(s.lang);
 
   const visible = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' && !host.contains(el); };
   const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; e.dir = 'auto'; card.append(e); return e; };
   const button = (text, fn, main) => { const b = add('button', text, main && 'main'); b.type = 'button'; b.onclick = fn; };
 
   function close() {
-    clearInterval(timer); speechSynthesis?.cancel(); host.remove(); delete window.__clickwaggle;
+    clearInterval(timer); speechSynthesis?.cancel(); host.remove(); delete window.__aiHive;
     removeEventListener('click', onClick, true); removeEventListener('input', onInput, true); removeEventListener('scroll', onScroll, true);
   }
   const stop = keep => { close(); return send({ type: 'stop', keep }); };
@@ -106,7 +106,7 @@
   }
 
   const target = e => { const el = e.composedPath()[0]; return el instanceof Element && !e.composedPath().includes(host) ? el : null; };
-  const record = async el => { const r = await send({ type: 'step', d: H.describe(el) }); if (r && window.__clickwaggle) { s = r; draw(); } };
+  const record = async el => { const r = await send({ type: 'step', d: H.describe(el) }); if (r && window.__aiHive) { s = r; draw(); } };
   function onClick(e) {
     const el = target(e);
     if (!el || !e.isTrusted) return;
@@ -155,7 +155,7 @@
     if (!next) return close();
     s = next; since ||= Date.now(); shown = ''; look();
   }
-  window.__clickwaggle = load;
+  window.__aiHive = load;
   since = Date.now();
   s = await send({ type: 'get' });
   if (!s) return close();

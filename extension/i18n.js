@@ -1,5 +1,5 @@
 // Interface texts. To add a language, copy one block and translate the values.
-globalThis.ClickwaggleText = (() => {
+globalThis.AIHiveText = (() => {
   const T = {
     en: {
       teach: 'Teach this site', teachHelp: 'Do the task as usual. Each click becomes a step. If it moves to another website, click the Clickwaggle icon there to continue.', moved: x => `The task moved to ${x}. Continue only if you trust this website.`, resume: 'Continue here', ready: 'See ready-made guides', covered: 'A notice is in front of this. Close it first.', follow: 'Follow this guide', stop: 'Stop', cancel: 'Cancel',

@@ -38,7 +38,7 @@ const actions = {
     const tabs = await all(), s = tabs[tabId];
     if (s?.mode !== 'teach') return null;
     const last = s.guide.steps.at(-1);
-    if (s.guide.steps.length < 60 && !same(last?.d, m.d)) { s.guide.steps.push({ note: '', d: m.d }); Clickwaggle.addSite(s.guide, sender.url); }
+    if (s.guide.steps.length < 60 && !same(last?.d, m.d)) { s.guide.steps.push({ note: '', d: m.d }); AIHive.addSite(s.guide, sender.url); }
     await save(tabs);
     return s;
   }),

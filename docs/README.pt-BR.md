@@ -12,13 +12,13 @@ Com a Clickwaggle, você faz a tarefa uma vez no navegador. Os seus cliques vira
 
 ## Teste em dois minutos
 
-1. Baixe **clickwaggle-extension.zip** na [versão mais recente](https://github.com/Arthur4128/clickwaggle/releases/latest) e extraia.
-2. Abra `chrome://extensions`, ligue o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e escolha a pasta `clickwaggle`.
-3. Abra o [site de treino](https://arthur4128.github.io/clickwaggle/demo/), uma clínica japonesa fictícia.
+1. Baixe **ai-hive-extension.zip** na [versão mais recente](https://github.com/Arthur4128/ai-hive/releases/latest) e extraia.
+2. Abra `chrome://extensions`, ligue o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e escolha a pasta `ai-hive`.
+3. Abra o [site de treino](https://arthur4128.github.io/ai-hive/demo/), uma clínica japonesa fictícia.
 4. Clique no ícone da Clickwaggle, escolha **Ensinar neste site** e marque uma consulta.
 5. Clique em **Terminar**, escreva as explicações e copie o link.
 
-Ou experimente um [guia pronto](https://arthur4128.github.io/clickwaggle/guides/), como o de entrar na conta gov.br ou consultar a situação do CPF.
+Ou experimente um [guia pronto](https://arthur4128.github.io/ai-hive/guides/), como o de entrar na conta gov.br ou consultar a situação do CPF.
 
 Precisa do Chrome 120 ou mais novo, no computador. Ainda não está na Chrome Web Store.
 
@@ -34,7 +34,7 @@ Um guia pode abrir qualquer site, por isso o endereço aparece antes. **Siga só
 
 ## O que ainda não faz
 
-Não funciona no celular, nem dentro de `iframe`. Se a tarefa que você está ensinando for para outro endereço, como um login separado, clique no ícone da Clickwaggle lá e escolha **Continuar aqui**. Quem segue o guia autoriza todos os sites no começo. Avisos que cobrem a página, como os de cookies, precisam ser fechados antes. Em dezembro de 2026, ensinamos e seguimos guias curtos no GOV.UK, NHS, USA.gov, gov.br e Wikipédia no Chrome 159, e uma tradução do inglês para o português funcionou. Outros sites e idiomas vão mostrar problemas novos. [Conte o que deu errado](https://github.com/Arthur4128/clickwaggle/issues).
+Não funciona no celular, nem dentro de `iframe`. Se a tarefa que você está ensinando for para outro endereço, como um login separado, clique no ícone da Clickwaggle lá e escolha **Continuar aqui**. Quem segue o guia autoriza todos os sites no começo. Avisos que cobrem a página, como os de cookies, precisam ser fechados antes. Em dezembro de 2026, ensinamos e seguimos guias curtos no GOV.UK, NHS, USA.gov, gov.br e Wikipédia no Chrome 159, e uma tradução do inglês para o português funcionou. Outros sites e idiomas vão mostrar problemas novos. [Conte o que deu errado](https://github.com/Arthur4128/ai-hive/issues).
 
 ## Ajudar
 
